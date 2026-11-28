@@ -13,7 +13,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="620.0" prefWidth="780.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.simulatingoperationsofbangladeshbank.ZahidulHaque.BankSupervisionOfficerController">
+<AnchorPane fx:id="u4AnchorPane" prefHeight="620.0" prefWidth="780.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.simulatingoperationsofbangladeshbank.ZahidulHaque.BankSupervisionOfficerController">
    <children>
       <Text layoutX="14.0" layoutY="32.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Bangladesh Bank - Bank Supervision Officer (User 4)">
          <font>
@@ -24,7 +24,7 @@
         <tabs>
           <Tab text="1. Register Bank">
             <content>
-              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+              <AnchorPane fx:id="g1AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <Text layoutX="30.0" layoutY="44.0" text="Bank ID:" wrappingWidth="71.236328125" />
                         <Text layoutX="30.0" layoutY="84.0" text="Bank Name:" wrappingWidth="71.236328125" />
@@ -49,7 +49,7 @@
           </Tab>
             <Tab text="2. Schedule Inspection">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                  <AnchorPane fx:id="g2AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <Text layoutX="30.0" layoutY="44.0" text="Schedule ID:" wrappingWidth="71.236328125" />
                         <Text layoutX="30.0" layoutY="84.0" text="Bank ID:" wrappingWidth="71.236328125" />
@@ -77,7 +77,7 @@
             </Tab>
             <Tab text="3. Enter Findings">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                  <AnchorPane fx:id="g3AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <Text layoutX="24.0" layoutY="44.0" text="Finding ID:" wrappingWidth="88.236328125" />
                         <Text layoutX="24.0" layoutY="84.0" text="Area:" wrappingWidth="101.236328125" />
@@ -105,7 +105,7 @@
             </Tab>
             <Tab text="4. Monitor Compliance">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                  <AnchorPane fx:id="g4AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <Text layoutX="22.0" layoutY="44.0" text="Compliance ID:" wrappingWidth="86.236328125" />
                         <Text layoutX="22.0" layoutY="84.0" text="Period:" wrappingWidth="71.236328125" />
@@ -130,7 +130,7 @@
             </Tab>
             <Tab text="5. Record Violation">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                  <AnchorPane fx:id="g5AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <Text layoutX="22.0" layoutY="44.0" text="Violation ID:" wrappingWidth="86.236328125" />
                         <Text layoutX="22.0" layoutY="84.0" text="Severity:" wrappingWidth="71.236328125" />
@@ -155,7 +155,7 @@
             </Tab>
             <Tab text="6. Corrective Action">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                  <AnchorPane fx:id="g6AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <Text layoutX="22.0" layoutY="44.0" text="Action ID:" wrappingWidth="86.236328125" />
                         <Text layoutX="448.0" layoutY="44.0" text="Status:" wrappingWidth="71.236328125" />
@@ -183,7 +183,7 @@
             </Tab>
             <Tab text="7. Supervision Record">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                  <AnchorPane fx:id="g7AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <Text layoutX="22.0" layoutY="44.0" text="Record ID:" wrappingWidth="86.236328125" />
                         <Text layoutX="22.0" layoutY="89.0" text="Bank ID:" wrappingWidth="71.236328125" />
@@ -205,7 +205,7 @@
             </Tab>
             <Tab text="8. Bank Report">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                  <AnchorPane fx:id="g8AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <Text layoutX="22.0" layoutY="44.0" text="Report ID:" wrappingWidth="86.236328125" />
                         <Text layoutX="22.0" layoutY="89.0" text="Bank ID:" wrappingWidth="71.236328125" />
