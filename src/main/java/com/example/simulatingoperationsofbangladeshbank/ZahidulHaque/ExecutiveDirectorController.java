@@ -3,6 +3,7 @@ package com.example.simulatingoperationsofbangladeshbank.ZahidulHaque;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.AnchorPane;
 
 import java.io.*;
 import java.time.LocalDate;
@@ -162,6 +163,24 @@ public class ExecutiveDirectorController {
     private DatePicker g8SentAtDP;
     @javafx.fxml.FXML
     private ComboBox<String> g8StatusComboBox;
+    @javafx.fxml.FXML
+    private AnchorPane g3AnchorPane;
+    @javafx.fxml.FXML
+    private AnchorPane g7AnchorPane;
+    @javafx.fxml.FXML
+    private AnchorPane g4AnchorPane;
+    @javafx.fxml.FXML
+    private AnchorPane g1AnchorPane;
+    @javafx.fxml.FXML
+    private AnchorPane g8AnchorPane;
+    @javafx.fxml.FXML
+    private AnchorPane g5AnchorPane;
+    @javafx.fxml.FXML
+    private AnchorPane g2AnchorPane;
+    @javafx.fxml.FXML
+    private AnchorPane u3AnchorPane;
+    @javafx.fxml.FXML
+    private AnchorPane g6AnchorPane;
 
     /*ArrayLists for loading objects from .bin files for U3G1 to U3G8*/
     private ArrayList<U3G1_Department> deptList = new ArrayList<>();
@@ -172,6 +191,7 @@ public class ExecutiveDirectorController {
     private ArrayList<U3G6_PerformanceRecord> perfmList = new ArrayList<>();
     private ArrayList<U3G7_DepartmentProgressReport> reportList = new ArrayList<>();
     private ArrayList<U3G8_ForwardingRecord> forwardList = new ArrayList<>();
+
 
     @javafx.fxml.FXML
     public void initialize() {
