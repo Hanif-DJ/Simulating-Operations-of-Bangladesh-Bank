@@ -98,6 +98,8 @@
                            </columns>
                         </TableView>
                         <ComboBox fx:id="g3StatusComboBox" layoutX="116.0" layoutY="113.0" prefWidth="150.0" promptText="Select Status" />
+                        <TextField fx:id="g3AttachmentsTextField" layoutX="535.0" layoutY="29.0" />
+                        <Label layoutX="448.0" layoutY="33.0" prefHeight="17.0" prefWidth="82.0" text="Attachments:" />
                      </children>
                   </AnchorPane>
                </content>
@@ -119,6 +121,8 @@
                            </columns>
                         </TableView>
                         <Button layoutX="165.0" layoutY="132.0" mnemonicParsing="false" onAction="#handleG4RejectButton" text="Reject Request" />
+                        <ComboBox fx:id="g4StatusComboBox" layoutX="497.0" layoutY="29.0" prefWidth="150.0" promptText="Status" />
+                        <Text layoutX="412.0" layoutY="45.0" text="Status:" wrappingWidth="69.9453125" />
                      </children>
                   </AnchorPane>
                </content>
