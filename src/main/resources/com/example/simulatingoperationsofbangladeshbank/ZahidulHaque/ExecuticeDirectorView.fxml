@@ -14,7 +14,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="620.0" prefWidth="780.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.simulatingoperationsofbangladeshbank.ZahidulHaque.ExecutiveDirectorController">
+<AnchorPane fx:id="u3AnchorPane" prefHeight="620.0" prefWidth="780.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.simulatingoperationsofbangladeshbank.ZahidulHaque.ExecutiveDirectorController">
    <children>
       <Text layoutX="14.0" layoutY="32.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Bangladesh Bank - Executive Director (User 3)">
          <font>
@@ -25,7 +25,7 @@
         <tabs>
           <Tab text="1. Manage Dept">
             <content>
-              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+              <AnchorPane fx:id="g1AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <Text layoutX="14.0" layoutY="41.0" text="Department ID:" wrappingWidth="88.052734375" />
                         <TextField fx:id="g1DeptIdTextField" layoutX="102.0" layoutY="24.0" />
@@ -50,7 +50,7 @@
           </Tab>
           <Tab text="2. Assign Task">
             <content>
-              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+              <AnchorPane fx:id="g2AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <Text layoutX="22.0" layoutY="46.0" text="Task ID:" wrappingWidth="64.9453125" />
                         <TextField fx:id="g2TaskIdTextField" layoutX="97.0" layoutY="29.0" />
@@ -81,7 +81,7 @@
           </Tab>
             <Tab text="3. Review Submission">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                  <AnchorPane fx:id="g3AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <Text layoutX="20.0" layoutY="46.0" text="Submission ID:" wrappingWidth="86.9453125" />
                         <TextField fx:id="g3SubIdTextField" layoutX="116.0" layoutY="29.0" />
@@ -106,7 +106,7 @@
             </Tab>
             <Tab text="4. Routine Requests">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                  <AnchorPane fx:id="g4AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <Text layoutX="14.0" layoutY="46.0" text="Request ID:" wrappingWidth="69.9453125" />
                         <TextField fx:id="g4RequestIdTextField" layoutX="104.0" layoutY="29.0" />
@@ -129,7 +129,7 @@
             </Tab>
             <Tab text="5. Monitor Completion">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                  <AnchorPane fx:id="g5AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <TableView fx:id="g5MonitorTableView" layoutY="187.0" prefHeight="251.0" prefWidth="766.0">
                           <columns>
@@ -151,7 +151,7 @@
             </Tab>
             <Tab text="6. Performance Records">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                  <AnchorPane fx:id="g6AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <TableView fx:id="g6PerformanceTableView" layoutY="259.0" prefHeight="251.0" prefWidth="766.0">
                            <columns>
@@ -176,7 +176,7 @@
             </Tab>
             <Tab text="7. Progress Report">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                  <AnchorPane fx:id="g7AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <TableView fx:id="g7ReportTableView" layoutY="259.0" prefHeight="251.0" prefWidth="766.0">
                            <columns>
@@ -204,7 +204,7 @@
             </Tab>
             <Tab text="8. Forward to DG">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                  <AnchorPane fx:id="g8AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <TableView fx:id="g8ForwardTableView" layoutY="259.0" prefHeight="251.0" prefWidth="766.0">
                            <columns>
