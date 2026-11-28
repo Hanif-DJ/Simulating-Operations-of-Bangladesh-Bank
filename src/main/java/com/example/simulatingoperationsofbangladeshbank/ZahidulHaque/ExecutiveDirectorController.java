@@ -408,5 +408,20 @@ public class ExecutiveDirectorController {
 
     @javafx.fxml.FXML
     public void handleG5FilterAndLoadTaskButton(ActionEvent actionEvent) {
+        /*U3G5 filteringbutton*/
+
+        g5MonitorTableView.getItems().clear();
+        String selectedStatus = g5FilterStatusComboBox.getValue();
+
+        if (selectedStatus == null || selectedStatus.equals("All")) {
+            g5MonitorTableView.getItems().addAll(completionList);
+        } else {
+            for (U3G5_TaskCompletion tc : completionList) {
+                if (tc.getStatus().equals(selectedStatus)) {
+                    g5MonitorTableView.getItems().add(tc);
+                }
+            }
+        }
+        g5SummaryLabel.setText("Total tasks: " + g5MonitorTableView.getItems().size());
     }
 }
