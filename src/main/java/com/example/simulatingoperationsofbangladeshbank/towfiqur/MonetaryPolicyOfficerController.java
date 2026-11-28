@@ -6,6 +6,9 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+
 public class MonetaryPolicyOfficerController {
     @FXML
     private TextField g4IndicatorIdField;
@@ -245,6 +248,17 @@ public class MonetaryPolicyOfficerController {
     private ComboBox<String> g7ReportingPeriodCombo;
 
 
+    // 8-ta Goal-er jonno 8-ta Basic ArrayList
+    ArrayList<Object> g1List = new ArrayList<>();
+    ArrayList<Object> g2List = new ArrayList<>();
+    ArrayList<Object> g3List = new ArrayList<>();
+    ArrayList<Object> g4List = new ArrayList<>();
+    ArrayList<Object> g5List = new ArrayList<>();
+    ArrayList<Object> g6List = new ArrayList<>();
+    ArrayList<Object> g7List = new ArrayList<>();
+    ArrayList<Object> g8List = new ArrayList<>();
+
+
 
     public void initialize() {
 
@@ -323,140 +337,761 @@ public class MonetaryPolicyOfficerController {
             g8ColDgReview.setCellValueFactory(new PropertyValueFactory<>("dgReviewStatus"));
             g8ColGovDecision.setCellValueFactory(new PropertyValueFactory<>("govDecisionStatus"));
 
+        // Table-e ager save kora data load
+        loadRateDecisions();
+        loadMpcMeetings();
+        loadMoneySupplyStats();
+        loadInflationObservations();
+        loadMonetaryInstruments();
+        loadTrendComparisons();
+        loadAnalysisReports();
+        loadPolicyRecommendations();
+
     }
 
 
 
 
-    @javafx.fxml.FXML
-    public void handleG2AttachMinutes(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG2ConfirmMeeting(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG3LinkAnalysis(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG2SubmitMeetingRecord(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleSignOutButton(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG5ViewAuditTrail(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG1ComparePreviousPeriod(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG7ViewAuditTrail(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG1LinkToRecommendation(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG6LinkToRecommendation(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG5NewEntry(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG4LinkRecommendation(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG7LinkRecommendation(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG4ComparePrevious(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
+    // ==================== U5G1 ====================
+    @FXML
     public void handleG1RecordRateDecision(ActionEvent actionEvent) {
+        u5G1_RateDecision pr = new u5G1_RateDecision(
+                g1DecisionIdField.getText(),
+                g1ReportingCycleCombo.getValue(),
+                Double.parseDouble(g1PolicyRateField.getText()),
+                g1DecisionDatePicker.getValue(),
+                g1SourceDocRefField.getText(),
+                g1AnalystAssumptionsField.getText(),
+                g1StatusField.getText()
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U5G1_PolicyRateDecision.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(pr);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadRateDecisions();
     }
 
-    @javafx.fxml.FXML
-    public void handleG6RunComparison(ActionEvent actionEvent) {
+    private void loadRateDecisions() {
+        rateDecisionList.clear();
+        File f = new File("U5G1_PolicyRateDecision.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    Object pr = ois.readObject();
+                    rateDecisionList.add(pr);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g1DataTableView.getItems().clear();
+        g1DataTableView.getItems().addAll(rateDecisionList);
     }
 
-    @javafx.fxml.FXML
-    public void handleG8TrackRoute(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG4SubmitObservation(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG3ViewAuditTrail(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG5ConfirmInstrument(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG7GenerateDraft(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG1ViewAuditTrail(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG8ViewAuditTrail(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG8SubmitRecommendation(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
+    @FXML
     public void handleG1VerifyDecision(ActionEvent actionEvent) {
+        loadRateDecisions();
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Decision verified against source document: " + g1SourceDocRefField.getText());
+        a.showAndWait();
     }
 
-    @javafx.fxml.FXML
-    public void handleG3ComparePrevious(ActionEvent actionEvent) {
+    @FXML
+    public void handleG1ComparePreviousPeriod(ActionEvent actionEvent) {
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Total Recorded Policy Decisions: " + rateDecisionList.size());
+        a.showAndWait();
     }
 
-    @javafx.fxml.FXML
-    public void handleG6ViewAuditTrail(ActionEvent actionEvent) {
+    @FXML
+    public void handleG1LinkToRecommendation(ActionEvent actionEvent) {
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Linked Decision " + g1DecisionIdField.getText() + " to Policy Recommendation.");
+        a.showAndWait();
     }
 
-    @javafx.fxml.FXML
-    public void handleG6SaveSnapshot(ActionEvent actionEvent) {
+    @FXML
+    public void handleG1ViewAuditTrail(ActionEvent actionEvent) {
+        loadRateDecisions();
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Total Rate Decision Records: " + rateDecisionList.size());
+        a.showAndWait();
     }
 
-    @javafx.fxml.FXML
-    public void handleG5SubmitInstrument(ActionEvent actionEvent) {
+    // ==================== U5G2 ====================
+    @FXML
+    public void handleG2ConfirmMeeting(ActionEvent actionEvent) {
+        u5G2_MPCMeeting mtg = new u5G2_MPCMeeting(
+                g2MeetingIdField.getText(),
+                g2ReportingCycleCombo.getValue(),
+                g2MeetingDatePicker.getValue(),
+                g2AgendaField.getText(),
+                g2ParticipantsField.getText(),
+                g2LinkedDecisionCombo.getValue(),
+                g2NotesField.getText()
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U5G2_MPCMeeting.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(mtg);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadMpcMeetings();
     }
 
-    @javafx.fxml.FXML
-    public void handleG4ViewAuditTrail(ActionEvent actionEvent) {
+    private void loadMpcMeetings() {
+        mpcMeetingList.clear();
+        File f = new File("U5G2_MPCMeeting.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    Object mtg = ois.readObject();
+                    mpcMeetingList.add(mtg);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g2DataTableView.getItems().clear();
+        g2DataTableView.getItems().addAll(mpcMeetingList);
     }
 
-    @javafx.fxml.FXML
-    public void handleG7FinalizeAndSubmit(ActionEvent actionEvent) {
+    @FXML
+    public void handleG2SubmitMeetingRecord(ActionEvent actionEvent) {
+        handleG2ConfirmMeeting(actionEvent);
     }
 
-    @javafx.fxml.FXML
-    public void handleG3CheckDuplicatePeriod(ActionEvent actionEvent) {
+    @FXML
+    public void handleG2AttachMinutes(ActionEvent actionEvent) {
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Minutes attached to Meeting ID: " + g2MeetingIdField.getText());
+        a.showAndWait();
     }
 
-    @javafx.fxml.FXML
+    @FXML
     public void handleG2ViewAuditTrail(ActionEvent actionEvent) {
+        loadMpcMeetings();
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Total MPC Meeting Records: " + mpcMeetingList.size());
+        a.showAndWait();
+    }
+
+    // ==================== U5G3 ====================
+    @FXML
+    public void handleG3LinkAnalysis(ActionEvent actionEvent) {
+        u5G3_MoneySupplyStats ms = new u5G3_MoneySupplyStats(
+                g3StatIdField.getText(),
+                g3PeriodCombo.getValue(),
+                Double.parseDouble(g3BroadMoneyField.getText()),
+                Double.parseDouble(g3ReserveMoneyField.getText()),
+                g3UnitCombo.getValue(),
+                g3SourceRefField.getText(),
+                g3AssumptionsField.getText()
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U5G3_MoneySupplyStats.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(ms);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadMoneySupplyStats();
+    }
+
+    private void loadMoneySupplyStats() {
+        moneySupplyList.clear();
+        File f = new File("U5G3_MoneySupplyStats.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    Object ms = ois.readObject();
+                    moneySupplyList.add(ms);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g3DataTableView.getItems().clear();
+        g3DataTableView.getItems().addAll(moneySupplyList);
+    }
+
+    @FXML
+    public void handleG3CheckDuplicatePeriod(ActionEvent actionEvent) {
+        loadMoneySupplyStats();
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Checked period: " + g3PeriodCombo.getValue() + " (Total records: " + moneySupplyList.size() + ")");
+        a.showAndWait();
+    }
+
+    @FXML
+    public void handleG3ComparePrevious(ActionEvent actionEvent) {
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Broad Money: " + g3BroadMoneyField.getText() + ", Reserve Money: " + g3ReserveMoneyField.getText());
+        a.showAndWait();
+    }
+
+    @FXML
+    public void handleG3ViewAuditTrail(ActionEvent actionEvent) {
+        loadMoneySupplyStats();
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Total Money Supply Records: " + moneySupplyList.size());
+        a.showAndWait();
+    }
+
+    // ==================== U5G4 ====================
+    @FXML
+    public void handleG4SubmitObservation(ActionEvent actionEvent) {
+        u5G4_InflationObservation inf = new u5G4_InflationObservation(
+                g4IndicatorIdField.getText(),
+                g4IndicatorNameCombo.getValue(),
+                g4PeriodCombo.getValue(),
+                Double.parseDouble(g4ValueField.getText()),
+                g4UnitField.getText(),
+                g4SourceRefField.getText(),
+                g4AssumptionsField.getText()
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U5G4_InflationObservation.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(inf);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadInflationObservations();
+    }
+
+    private void loadInflationObservations() {
+        inflationList.clear();
+        File f = new File("U5G4_InflationObservation.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    Object inf = ois.readObject();
+                    inflationList.add(inf);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g4DataTableView.getItems().clear();
+        g4DataTableView.getItems().addAll(inflationList);
+    }
+
+    @FXML
+    public void handleG4ComparePrevious(ActionEvent actionEvent) {
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Inflation Value (" + g4PeriodCombo.getValue() + "): " + g4ValueField.getText());
+        a.showAndWait();
+    }
+
+    @FXML
+    public void handleG4LinkRecommendation(ActionEvent actionEvent) {
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Linked Inflation ID " + g4IndicatorIdField.getText() + " to Recommendation.");
+        a.showAndWait();
+    }
+
+    @FXML
+    public void handleG4ViewAuditTrail(ActionEvent actionEvent) {
+        loadInflationObservations();
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Total Inflation Observation Records: " + inflationList.size());
+        a.showAndWait();
+    }
+
+    // ==================== U5G5 ====================
+    @FXML
+    public void handleG5NewEntry(ActionEvent actionEvent) {
+        g5InstrumentIdField.clear();
+        g5InstrumentNameField.clear();
+        g5ParametersField.clear();
+        g5EffectivePeriodField.clear();
+        g5SourceDocRefField.clear();
+    }
+
+    @FXML
+    public void handleG5SubmitInstrument(ActionEvent actionEvent) {
+        u5G5_MonetaryInstrument ins = new u5G5_MonetaryInstrument(
+                g5InstrumentIdField.getText(),
+                g5ReportingCycleCombo.getValue(),
+                g5InstrumentNameField.getText(),
+                g5ParametersField.getText(),
+                g5EffectivePeriodField.getText(),
+                g5SourceDocRefField.getText(),
+                "Submitted"
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U5G5_MonetaryInstrument.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(ins);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadMonetaryInstruments();
+    }
+
+    private void loadMonetaryInstruments() {
+        instrumentList.clear();
+        File f = new File("U5G5_MonetaryInstrument.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    Object ins = ois.readObject();
+                    instrumentList.add(ins);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g5DataTableView.getItems().clear();
+        g5DataTableView.getItems().addAll(instrumentList);
+    }
+
+    @FXML
+    public void handleG5ConfirmInstrument(ActionEvent actionEvent) {
+        handleG5SubmitInstrument(actionEvent);
+    }
+
+    @FXML
+    public void handleG5ViewAuditTrail(ActionEvent actionEvent) {
+        loadMonetaryInstruments();
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Total Monetary Instrument Records: " + instrumentList.size());
+        a.showAndWait();
+    }
+
+    // ==================== U5G6 ====================
+    @FXML
+    public void handleG6RunComparison(ActionEvent actionEvent) {
+        double diff = 0.0;
+        if (g6DifferenceField.getText() != null && !g6DifferenceField.getText().isBlank()) {
+            diff = Double.parseDouble(g6DifferenceField.getText());
+        }
+        String flag = "Normal";
+        if (diff > 2.0 || diff < -2.0) {
+            flag = "Outlier";
+        }
+
+        u5G6_TrendComparison tc = new u5G6_TrendComparison(
+                g6IndicatorTypeCombo.getValue(),
+                g6Period1Combo.getValue(),
+                g6Period2Combo.getValue(),
+                diff,
+                flag,
+                g6AnalystNoteField.getText()
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U5G6_TrendComparison.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(tc);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadTrendComparisons();
+    }
+
+    private void loadTrendComparisons() {
+        trendComparisonList.clear();
+        File f = new File("U5G6_TrendComparison.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    Object tc = ois.readObject();
+                    trendComparisonList.add(tc);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g6DataTableView.getItems().clear();
+        g6DataTableView.getItems().addAll(trendComparisonList);
+    }
+
+    @FXML
+    public void handleG6SaveSnapshot(ActionEvent actionEvent) {
+        handleG6RunComparison(actionEvent);
+    }
+
+    @FXML
+    public void handleG6LinkToRecommendation(ActionEvent actionEvent) {
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Trend snapshot linked to Policy Recommendation.");
+        a.showAndWait();
+    }
+
+    @FXML
+    public void handleG6ViewAuditTrail(ActionEvent actionEvent) {
+        loadTrendComparisons();
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Total Trend Comparison Records: " + trendComparisonList.size());
+        a.showAndWait();
+    }
+
+    // ==================== U5G7 ====================
+    @FXML
+    public void handleG7GenerateDraft(ActionEvent actionEvent) {
+        u5G7_MonetaryAnalysisReport rep = new u5G7_MonetaryAnalysisReport(
+                g7ReportIdField.getText(),
+                g7ReportingPeriodCombo.getValue(),
+                g7LinkedDecisionCombo.getValue(),
+                g7LinkedMeetingCombo.getValue(),
+                g7AssumptionsField.getText(),
+                g7InterpretationField.getText(),
+                "Draft"
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U5G7_MonetaryAnalysisReport.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(rep);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadAnalysisReports();
+    }
+
+    @FXML
+    public void handleG7FinalizeAndSubmit(ActionEvent actionEvent) {
+        u5G7_MonetaryAnalysisReport rep = new u5G7_MonetaryAnalysisReport(
+                g7ReportIdField.getText(),
+                g7ReportingPeriodCombo.getValue(),
+                g7LinkedDecisionCombo.getValue(),
+                g7LinkedMeetingCombo.getValue(),
+                g7AssumptionsField.getText(),
+                g7InterpretationField.getText(),
+                "Finalized & Submitted"
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U5G7_MonetaryAnalysisReport.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(rep);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadAnalysisReports();
+    }
+
+    private void loadAnalysisReports() {
+        analysisReportList.clear();
+        File f = new File("U5G7_MonetaryAnalysisReport.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    Object rep = ois.readObject();
+                    analysisReportList.add(rep);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g7DataTableView.getItems().clear();
+        g7DataTableView.getItems().addAll(analysisReportList);
+    }
+
+    @FXML
+    public void handleG7LinkRecommendation(ActionEvent actionEvent) {
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Report " + g7ReportIdField.getText() + " linked to Recommendation.");
+        a.showAndWait();
+    }
+
+    @FXML
+    public void handleG7ViewAuditTrail(ActionEvent actionEvent) {
+        loadAnalysisReports();
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Total Analysis Reports: " + analysisReportList.size());
+        a.showAndWait();
+    }
+
+    // ==================== U5G8 ====================
+    @FXML
+    public void handleG8SubmitRecommendation(ActionEvent actionEvent) {
+        u5G8_PolicyRecommendation rec = new u5G8_PolicyRecommendation(
+                g8RecommendationIdField.getText(),
+                g8AnalysisReportCombo.getValue(),
+                g8RecipientCombo.getValue(),
+                g8PreparedDatePicker.getValue(),
+                g8RecommendationTextField.getText(),
+                g8ExpectedImpactField.getText(),
+                "Pending ED Review",
+                "Pending DG Review",
+                "Pending Gov Decision"
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U5G8_PolicyRecommendation.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(rec);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadPolicyRecommendations();
+    }
+
+    private void loadPolicyRecommendations() {
+        recommendationList.clear();
+        File f = new File("U5G8_PolicyRecommendation.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    Object rec = ois.readObject();
+                    recommendationList.add(rec);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g8DataTableView.getItems().clear();
+        g8DataTableView.getItems().addAll(recommendationList);
+    }
+
+    @FXML
+    public void handleG8TrackRoute(ActionEvent actionEvent) {
+        loadPolicyRecommendations();
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Routing Status: Submitted to " + g8RecipientCombo.getValue());
+        a.showAndWait();
+    }
+
+    @FXML
+    public void handleG8ViewAuditTrail(ActionEvent actionEvent) {
+        loadPolicyRecommendations();
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Total Policy Recommendations: " + recommendationList.size());
+        a.showAndWait();
+    }
+
+    // ==================== Sign Out ====================
+    @FXML
+    public void handleSignOutButton(ActionEvent actionEvent) {
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setContentText("Signed out successfully.");
+        a.showAndWait();
     }
 }

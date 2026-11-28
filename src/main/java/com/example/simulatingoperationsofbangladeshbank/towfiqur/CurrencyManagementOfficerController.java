@@ -2,13 +2,30 @@ package com.example.simulatingoperationsofbangladeshbank.towfiqur;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
+import javafx.stage.Stage;
 
+import java.io.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class CurrencyManagementOfficerController {
+
+    private static class AppendableObjectOutputStream extends ObjectOutputStream {
+        public AppendableObjectOutputStream(OutputStream out) throws IOException {
+            super(out);
+        }
+        @Override
+        protected void writeStreamHeader() throws IOException {
+            reset();
+        }
+    }
     @FXML
     private TextField g2AdjustReasonField;
     @FXML private TextField g4SubmissionIdField;
@@ -134,6 +151,17 @@ public class CurrencyManagementOfficerController {
     @FXML private TableColumn<u6G5_Destruction, LocalDate> g5ColDestructionDate;
     @FXML private TableColumn<u6G6_StockMonitor, Long> g6ColStockThreshold;
 
+
+    // 8-ta Goal-er jonno 8-ta ArrayList
+    private final ArrayList<u6G1_CurrencyIssue> issueList = new ArrayList<>();
+    private final ArrayList<u6G2_Inventory> inventoryList = new ArrayList<>();
+    private final ArrayList<u6G3_Withdrawal> withdrawalList = new ArrayList<>();
+    private final ArrayList<u6G4_DamagedNotes> damagedList = new ArrayList<>();
+    private final ArrayList<u6G5_Destruction> destructionList = new ArrayList<>();
+    private final ArrayList<u6G6_StockMonitor> stockMonitorList = new ArrayList<>();
+    private final ArrayList<u6G7_Transfers> transferList = new ArrayList<>();
+    private final ArrayList<u6G8_CirculationReport> circulationReportList = new ArrayList<>();
+
     @FXML
     public void initialize() {
             // U6G1 to U6G8 ComboBox Items
@@ -229,130 +257,770 @@ public class CurrencyManagementOfficerController {
             g8ColTransfers.setCellValueFactory(new PropertyValueFactory<>("netTransfersQty"));
             g8ColClosingBal.setCellValueFactory(new PropertyValueFactory<>("closingBalance"));
 
+
+
+    }
+
+    private void showAlert(Alert.AlertType type, String title, String content) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(content);
+        alert.showAndWait();
     }
 
 
-    @javafx.fxml.FXML
-    public void handleSignOutButton(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG7ConfirmDispatch(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG5ViewAuditTrail(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG2SubmitAdjustment(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG8ReconcileTotals(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG7ViewAuditTrail(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG3PreviewDeduction(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG1PreviewLedger(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG1ReconcileBalance(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG5PreviewLedger(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG6CheckThresholds(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG3ViewAuditTrail(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG4RegisterDamagedNotes(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG6SubmitReplenishmentRequest(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG1ViewAuditTrail(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG8ViewAuditTrail(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG3ReconcileBalance(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
+    // ==================== U6G1: CURRENCY ISSUE ====================
+    @FXML
     public void handleG1ConfirmIssue(ActionEvent actionEvent) {
+        /*U6G1 ConfirmIssue -> U6G1_CurrencyIssue.bin*/
+        u6G1_CurrencyIssue ci = new u6G1_CurrencyIssue(
+                g1IssueIdField.getText(),
+                g1AuthInstructionCombo.getValue(),
+                g1DenominationCombo.getValue(),
+                g1SeriesField.getText(),
+                Long.parseLong(g1QuantityField.getText()),
+                g1IssueDatePicker.getValue(),
+                g1ReceivingFacilityCombo.getValue(),
+                g1HandoverRefField.getText(),
+                "Issued"
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U6G1_CurrencyIssue.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(ci);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadCurrencyIssues();
     }
 
-    @javafx.fxml.FXML
-    public void handleG2ReconcileCount(ActionEvent actionEvent) {
+    private void loadCurrencyIssues() {
+        issueList.clear();
+        File f = new File("U6G1_CurrencyIssue.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    u6G1_CurrencyIssue ci = (u6G1_CurrencyIssue) ois.readObject();
+                    issueList.add(ci);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g1DataTableView.getItems().clear();
+        g1DataTableView.getItems().addAll(issueList);
     }
 
-    @javafx.fxml.FXML
-    public void handleG6ViewAuditTrail(ActionEvent actionEvent) {
+    @FXML
+    public void handleG1PreviewLedger(ActionEvent actionEvent) {
+        loadCurrencyIssues();
+        showAlert(Alert.AlertType.INFORMATION, "Ledger Preview", "Loaded " + issueList.size() + " currency issue records.");
     }
 
-    @javafx.fxml.FXML
-    public void handleG7RecordReceipt(ActionEvent actionEvent) {
+    @FXML
+    public void handleG1ReconcileBalance(ActionEvent actionEvent) {
+        u6G1_CurrencyIssue selected = g1DataTableView.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            selected.setLedgerStatus("Reconciled");
+            g1DataTableView.refresh();
+            showAlert(Alert.AlertType.INFORMATION, "Reconciled", "Issue ID " + selected.getIssueId() + " reconciled.");
+        }
     }
 
-    @javafx.fxml.FXML
-    public void handleG5ConfirmDestruction(ActionEvent actionEvent) {
+    @FXML
+    public void handleG1ViewAuditTrail(ActionEvent actionEvent) {
+        loadCurrencyIssues();
+        showAlert(Alert.AlertType.INFORMATION, "U6G1 Audit Trail", "Total Issue Entries in U6G1_CurrencyIssue.bin: " + issueList.size());
     }
 
-    @javafx.fxml.FXML
-    public void handleG8SubmitToED(ActionEvent actionEvent) {
+    // ==================== U6G2: VAULT INVENTORY ====================
+    @FXML
+    public void handleG2SubmitAdjustment(ActionEvent actionEvent) {
+        /*U6G2 SubmitAdjustment -> U6G2_Inventory.bin*/
+        long adjustQty = Long.parseLong(g2AdjustQtyField.getText());
+        long physicalCount = Long.parseLong(g2PhysicalCountField.getText());
+        u6G2_Inventory inv = new u6G2_Inventory(
+                g2FacilityFilterCombo.getValue(),
+                g2DenominationFilterCombo.getValue(),
+                physicalCount,
+                adjustQty > 0 ? adjustQty : 0,
+                adjustQty < 0 ? Math.abs(adjustQty) : 0,
+                0L,
+                physicalCount + adjustQty
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U6G2_Inventory.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(inv);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadInventories();
     }
 
-    @javafx.fxml.FXML
-    public void handleG4CheckDuplicate(ActionEvent actionEvent) {
+    private void loadInventories() {
+        inventoryList.clear();
+        File f = new File("U6G2_Inventory.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    u6G2_Inventory inv = (u6G2_Inventory) ois.readObject();
+                    inventoryList.add(inv);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g2DataTableView.getItems().clear();
+        g2DataTableView.getItems().addAll(inventoryList);
     }
 
-    @javafx.fxml.FXML
-    public void handleG6TrackAlertStatus(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG4ViewAuditTrail(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG8GenerateReport(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG3ConfirmWithdrawal(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG5ReconcileBalance(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void handleG2ViewAuditTrail(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
+    @FXML
     public void handleG2CalculateBalances(ActionEvent actionEvent) {
+        loadInventories();
+        g2DataTableView.refresh();
+        showAlert(Alert.AlertType.INFORMATION, "Balances Calculated", "Updated inventory balances for " + inventoryList.size() + " records.");
+    }
+
+    @FXML
+    public void handleG2ReconcileCount(ActionEvent actionEvent) {
+        u6G2_Inventory selected = g2DataTableView.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            g2DataTableView.refresh();
+            showAlert(Alert.AlertType.INFORMATION, "Count Reconciled", "Physical count verified for Facility: " + selected.getFacilityId());
+        }
+    }
+
+    @FXML
+    public void handleG2ViewAuditTrail(ActionEvent actionEvent) {
+        loadInventories();
+        showAlert(Alert.AlertType.INFORMATION, "U6G2 Audit Trail", "Total Inventory Records in U6G2_Inventory.bin: " + inventoryList.size());
+    }
+
+    // ==================== U6G3: CURRENCY WITHDRAWAL ====================
+    @FXML
+    public void handleG3ConfirmWithdrawal(ActionEvent actionEvent) {
+        /*U6G3 ConfirmWithdrawal -> U6G3_Withdrawal.bin*/
+        u6G3_Withdrawal wd = new u6G3_Withdrawal(
+                g3WithdrawalIdField.getText(),
+                g3FacilityCombo.getValue(),
+                g3DenominationCombo.getValue(),
+                g3SeriesField.getText(),
+                Long.parseLong(g3QuantityField.getText()),
+                g3WithdrawalDatePicker.getValue(),
+                g3ReasonField.getText(),
+                "Withdrawn"
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U6G3_Withdrawal.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(wd);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadWithdrawals();
+    }
+
+    private void loadWithdrawals() {
+        withdrawalList.clear();
+        File f = new File("U6G3_Withdrawal.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    u6G3_Withdrawal wd = (u6G3_Withdrawal) ois.readObject();
+                    withdrawalList.add(wd);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g3DataTableView.getItems().clear();
+        g3DataTableView.getItems().addAll(withdrawalList);
+    }
+
+    @FXML
+    public void handleG3PreviewDeduction(ActionEvent actionEvent) {
+        showAlert(Alert.AlertType.INFORMATION, "Deduction Preview",
+                "Withdrawal ID: " + g3WithdrawalIdField.getText() + " | Qty: " + g3QuantityField.getText());
+    }
+
+    @FXML
+    public void handleG3ReconcileBalance(ActionEvent actionEvent) {
+        u6G3_Withdrawal selected = g3DataTableView.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            selected.setStatus("Reconciled");
+            g3DataTableView.refresh();
+        }
+    }
+
+    @FXML
+    public void handleG3ViewAuditTrail(ActionEvent actionEvent) {
+        loadWithdrawals();
+        showAlert(Alert.AlertType.INFORMATION, "U6G3 Audit Trail", "Total Withdrawal Records in U6G3_Withdrawal.bin: " + withdrawalList.size());
+    }
+
+    // ==================== U6G4: DAMAGED NOTES ====================
+    @FXML
+    public void handleG4RegisterDamagedNotes(ActionEvent actionEvent) {
+        /*U6G4 RegisterDamagedNotes -> U6G4_DamagedNotes.bin*/
+        u6G4_DamagedNotes dn = new u6G4_DamagedNotes(
+                g4SubmissionIdField.getText(),
+                g4BranchIdField.getText(),
+                g4DenominationCombo.getValue(),
+                Long.parseLong(g4QuantityField.getText()),
+                g4CustodyRefField.getText(),
+                g4AssessmentNoteField.getText(),
+                g4StatusCombo.getValue()
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U6G4_DamagedNotes.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(dn);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadDamagedNotes();
+    }
+
+    private void loadDamagedNotes() {
+        damagedList.clear();
+        File f = new File("U6G4_DamagedNotes.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    u6G4_DamagedNotes dn = (u6G4_DamagedNotes) ois.readObject();
+                    damagedList.add(dn);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g4DataTableView.getItems().clear();
+        g4DataTableView.getItems().addAll(damagedList);
+    }
+
+    @FXML
+    public void handleG4CheckDuplicate(ActionEvent actionEvent) {
+        loadDamagedNotes();
+        String targetId = g4SubmissionIdField.getText();
+        boolean duplicate = damagedList.stream().anyMatch(d -> d.getSubmissionId().equalsIgnoreCase(targetId));
+        showAlert(Alert.AlertType.INFORMATION, "Duplicate Check",
+                duplicate ? "Duplicate Submission ID found: " + targetId : "No duplicate found for: " + targetId);
+    }
+
+    @FXML
+    public void handleG4ViewAuditTrail(ActionEvent actionEvent) {
+        loadDamagedNotes();
+        showAlert(Alert.AlertType.INFORMATION, "U6G4 Audit Trail", "Total Damaged Note Records in U6G4_DamagedNotes.bin: " + damagedList.size());
+    }
+
+    // ==================== U6G5: AUTHORIZED DESTRUCTION ====================
+    @FXML
+    public void handleG5ConfirmDestruction(ActionEvent actionEvent) {
+        /*U6G5 ConfirmDestruction -> U6G5_Destruction.bin*/
+        int denom = 1000;
+        if (g4DenominationCombo.getValue() != null) {
+            denom = g4DenominationCombo.getValue();
+        }
+        long destroyedQty = Long.parseLong(g5DestroyedQtyField.getText());
+
+        u6G5_Destruction des = new u6G5_Destruction(
+                g5RecordIdField.getText(),
+                g5BatchIdField.getText(),
+                denom,
+                destroyedQty,
+                destroyedQty,
+                g5DestructionDatePicker.getValue(),
+                g5DestructionCertRefField.getText(),
+                g5StatusCombo.getValue()
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U6G5_Destruction.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(des);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadDestructions();
+    }
+
+    private void loadDestructions() {
+        destructionList.clear();
+        File f = new File("U6G5_Destruction.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    u6G5_Destruction des = (u6G5_Destruction) ois.readObject();
+                    destructionList.add(des);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g5DataTableView.getItems().clear();
+        g5DataTableView.getItems().addAll(destructionList);
+    }
+
+    @FXML
+    public void handleG5PreviewLedger(ActionEvent actionEvent) {
+        loadDestructions();
+        showAlert(Alert.AlertType.INFORMATION, "Destruction Ledger", "Loaded " + destructionList.size() + " destruction records.");
+    }
+
+    @FXML
+    public void handleG5ReconcileBalance(ActionEvent actionEvent) {
+        u6G5_Destruction selected = g5DataTableView.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            selected.setStatus("Reconciled");
+            g5DataTableView.refresh();
+        }
+    }
+
+    @FXML
+    public void handleG5ViewAuditTrail(ActionEvent actionEvent) {
+        loadDestructions();
+        showAlert(Alert.AlertType.INFORMATION, "U6G5 Audit Trail", "Total Destruction Records in U6G5_Destruction.bin: " + destructionList.size());
+    }
+
+    // ==================== U6G6: FACILITY CASH STOCK MONITOR ====================
+    @FXML
+    public void handleG6SubmitReplenishmentRequest(ActionEvent actionEvent) {
+        /*U6G6 SubmitReplenishmentRequest -> U6G6_StockMonitor.bin*/
+        long qty = Long.parseLong(g6ReplenishmentQtyField.getText());
+        String alertStatus = "NORMAL";
+        if (qty < 50000L) {
+            alertStatus = "LOW STOCK";
+        }
+
+        u6G6_StockMonitor sm = new u6G6_StockMonitor(
+                "FAC-01",
+                g6FacilitySelectCombo.getValue(),
+                g6DenominationFilterCombo.getValue(),
+                qty,
+                50000L,
+                alertStatus,
+                qty,
+                g6AlertNoteField.getText()
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U6G6_StockMonitor.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(sm);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadStockMonitors();
+    }
+
+    private void loadStockMonitors() {
+        stockMonitorList.clear();
+        File f = new File("U6G6_StockMonitor.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    u6G6_StockMonitor sm = (u6G6_StockMonitor) ois.readObject();
+                    stockMonitorList.add(sm);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g6DataTableView.getItems().clear();
+        g6DataTableView.getItems().addAll(stockMonitorList);
+    }
+
+    @FXML
+    public void handleG6CheckThresholds(ActionEvent actionEvent) {
+        loadStockMonitors();
+        long lowCount = stockMonitorList.stream().filter(s -> "LOW STOCK".equalsIgnoreCase(s.getLowStockAlert())).count();
+        showAlert(Alert.AlertType.WARNING, "Threshold Check", "Low stock alerts active: " + lowCount);
+    }
+
+    @FXML
+    public void handleG6TrackAlertStatus(ActionEvent actionEvent) {
+        u6G6_StockMonitor selected = g6DataTableView.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            showAlert(Alert.AlertType.INFORMATION, "Alert Status",
+                    selected.getName() + " -> Status: " + selected.getLowStockAlert());
+        }
+    }
+
+    @FXML
+    public void handleG6ViewAuditTrail(ActionEvent actionEvent) {
+        loadStockMonitors();
+        showAlert(Alert.AlertType.INFORMATION, "U6G6 Audit Trail", "Total Stock Monitor Records in U6G6_StockMonitor.bin: " + stockMonitorList.size());
+    }
+
+    // ==================== U6G7: INTER-FACILITY TRANSFERS ====================
+    @FXML
+    public void handleG7ConfirmDispatch(ActionEvent actionEvent) {
+        /*U6G7 ConfirmDispatch -> U6G7_Transfers.bin*/
+        long receivedQty = 0L;
+        if (g7ReceivedQtyField.getText() != null && !g7ReceivedQtyField.getText().isBlank()) {
+            receivedQty = Long.parseLong(g7ReceivedQtyField.getText());
+        }
+
+        u6G7_Transfers tr = new u6G7_Transfers(
+                g7TransferIdField.getText(),
+                g7TransferDateField.getText(),
+                g7SendingFacilityCombo.getValue(),
+                g7ReceivingFacilityCombo.getValue(),
+                g7DenominationCombo.getValue(),
+                Long.parseLong(g7QuantityField.getText()),
+                receivedQty,
+                g7StatusCombo.getValue()
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U6G7_Transfers.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(tr);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadTransfers();
+    }
+
+    private void loadTransfers() {
+        transferList.clear();
+        File f = new File("U6G7_Transfers.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    u6G7_Transfers tr = (u6G7_Transfers) ois.readObject();
+                    transferList.add(tr);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g7DataTableView.getItems().clear();
+        g7DataTableView.getItems().addAll(transferList);
+    }
+
+    @FXML
+    public void handleG7RecordReceipt(ActionEvent actionEvent) {
+        u6G7_Transfers selected = g7DataTableView.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            selected.setStatus("Received (" + g7ReceivedQtyField.getText() + ")");
+            g7DataTableView.refresh();
+        }
+    }
+
+    @FXML
+    public void handleG7ViewAuditTrail(ActionEvent actionEvent) {
+        loadTransfers();
+        showAlert(Alert.AlertType.INFORMATION, "U6G7 Audit Trail", "Total Transfer Records in U6G7_Transfers.bin: " + transferList.size());
+    }
+
+    // ==================== U6G8: CURRENCY CIRCULATION REPORT ====================
+    @FXML
+    public void handleG8GenerateReport(ActionEvent actionEvent) {
+        /*U6G8 GenerateReport -> U6G8_CirculationReport.bin*/
+        long totalIssued = 0;
+        for (u6G1_CurrencyIssue c : issueList) {
+            totalIssued = totalIssued + c.getQuantity();
+        }
+
+        long totalWithdrawn = 0;
+        for (u6G3_Withdrawal w : withdrawalList) {
+            totalWithdrawn = totalWithdrawn + w.getQuantity();
+        }
+
+        long totalDestroyed = 0;
+        for (u6G5_Destruction d : destructionList) {
+            totalDestroyed = totalDestroyed + d.getDestroyedQty();
+        }
+
+        long totalTransfers = 0;
+        for (u6G7_Transfers t : transferList) {
+            totalTransfers = totalTransfers + t.getQuantity();
+        }
+
+        int denom = 1000;
+        if (g8DenominationFilterCombo.getValue() != null) {
+            denom = g8DenominationFilterCombo.getValue();
+        }
+
+        long closing = totalIssued - totalWithdrawn - totalDestroyed + totalTransfers;
+
+        u6G8_CirculationReport rep = new u6G8_CirculationReport(
+                g8ReportIdField.getText(),
+                g8PeriodCombo.getValue(),
+                denom,
+                g8FacilityFilterCombo.getValue(),
+                0L,
+                totalIssued,
+                totalWithdrawn,
+                totalDestroyed,
+                totalTransfers,
+                closing
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U6G8_CirculationReport.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(rep);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadCirculationReports();
+    }
+
+    private void loadCirculationReports() {
+        circulationReportList.clear();
+        File f = new File("U6G8_CirculationReport.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    u6G8_CirculationReport rep = (u6G8_CirculationReport) ois.readObject();
+                    circulationReportList.add(rep);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g8DataTableView.getItems().clear();
+        g8DataTableView.getItems().addAll(circulationReportList);
+    }
+
+    @FXML
+    public void handleG8ReconcileTotals(ActionEvent actionEvent) {
+        loadCirculationReports();
+        g8DataTableView.refresh();
+        showAlert(Alert.AlertType.INFORMATION, "Totals Reconciled", "Reconciled " + circulationReportList.size() + " circulation reports.");
+    }
+
+    @FXML
+    public void handleG8SubmitToED(ActionEvent actionEvent) {
+        showAlert(Alert.AlertType.INFORMATION, "Submitted to ED",
+                "Report ID: " + g8ReportIdField.getText() + " submitted to Executive Director.");
+    }
+
+    @FXML
+    public void handleG8ViewAuditTrail(ActionEvent actionEvent) {
+        loadCirculationReports();
+        showAlert(Alert.AlertType.INFORMATION, "U6G8 Audit Trail", "Total Circulation Reports in U6G8_CirculationReport.bin: " + circulationReportList.size());
+    }
+
+    // ==================== SIGN OUT ====================
+    @FXML
+    public void handleSignOutButton(ActionEvent actionEvent) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("LoginView.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
