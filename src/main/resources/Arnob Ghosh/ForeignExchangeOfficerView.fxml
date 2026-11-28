@@ -1,14 +1,228 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.example.simulatingoperationsofbangladeshbank.arnob.ForeignExchangeOfficer"
-            prefHeight="400.0" prefWidth="600.0">
-
+<AnchorPane prefHeight="490.0" prefWidth="722.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.simulatingoperationsofbangladeshbank.arnob.ForeignExchangeOfficerControllerVIew">
+   <children>
+      <Label layoutX="14.0" layoutY="14.0" prefHeight="26.0" prefWidth="429.0" text="Bangladesh Bank - Foraign Exchange Officer ( user 7)">
+         <font>
+            <Font name="System Bold" size="16.0" />
+         </font>
+      </Label>
+      <TabPane fx:id="tabpane" layoutX="12.0" layoutY="55.0" prefHeight="414.0" prefWidth="698.0" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+          <Tab fx:id="managefxrateTP" text="Manage Fx Rate">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="432.0" prefWidth="698.0">
+                     <children>
+                        <Label layoutX="28.0" layoutY="22.0" prefHeight="18.0" prefWidth="95.0" text="Currency Code" />
+                        <Label layoutX="28.0" layoutY="52.0" prefHeight="18.0" prefWidth="95.0" text="Buy Rate (BDT)" />
+                        <Label layoutX="311.0" layoutY="60.0" prefHeight="18.0" prefWidth="95.0" text="Sell Rate (BDT)" />
+                        <TextField fx:id="fxratecurrencyCodeTF" layoutX="124.0" layoutY="18.0" prefHeight="26.0" prefWidth="145.0" />
+                        <TextField fx:id="buyrateTF" layoutX="123.0" layoutY="49.0" prefHeight="26.0" prefWidth="146.0" />
+                        <TextField fx:id="sellrateTF" layoutX="407.0" layoutY="57.0" prefHeight="26.0" prefWidth="147.0" />
+                        <Label layoutX="303.0" layoutY="23.0" prefHeight="18.0" prefWidth="95.0" text="Effective Date" />
+                        <DatePicker fx:id="effectiveDateDP" layoutX="407.0" layoutY="20.0" prefHeight="26.0" prefWidth="148.0" />
+                        <Button layoutX="579.0" layoutY="19.0" mnemonicParsing="false" onAction="#AddRateOA" prefHeight="26.0" prefWidth="108.0" text="Add Rate" />
+                        <Button layoutX="579.0" layoutY="50.0" mnemonicParsing="false" onAction="#UpdateRateOA" prefHeight="26.0" prefWidth="108.0" text="Update Rate" />
+                        <Button layoutX="579.0" layoutY="81.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="108.0" text="Clear" />
+                        <TableView fx:id="tableview1" layoutX="12.0" layoutY="163.0" prefHeight="200.0" prefWidth="677.0">
+                          <columns>
+                            <TableColumn fx:id="fxratecurrencytableview" prefWidth="119.19998741149902" text="Currency" />
+                              <TableColumn fx:id="buyrateTableview" prefWidth="171.19998168945312" text="Buy Rate" />
+                              <TableColumn fx:id="sellratetableview" prefWidth="156.79998779296875" text="Sell Rate" />
+                              <TableColumn fx:id="effectivedatetableview" prefWidth="231.20004272460938" text="Effective  Date" />
+                          </columns>
+                        </TableView>
+                     </children>
+                  </AnchorPane>
+            </content>
+          </Tab>
+          <Tab fx:id="fcinstructionTP" text="Fx Instruction">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutX="26.0" layoutY="25.0" prefHeight="26.0" prefWidth="107.0" text="Transaction Type" />
+                        <ComboBox fx:id="transictionTypeCMB" layoutX="132.0" layoutY="25.0" prefWidth="150.0" />
+                        <Label layoutX="26.0" layoutY="55.0" prefHeight="26.0" prefWidth="107.0" text="Currency Code" />
+                        <TextField fx:id="fxinstructionCurrencyCodeTF" layoutX="132.0" layoutY="55.0" />
+                        <Label layoutX="301.0" layoutY="54.0" prefHeight="26.0" prefWidth="107.0" text="Amount (USD)" />
+                        <TextField fx:id="AmountTF1" layoutX="407.0" layoutY="54.0" />
+                        <Label layoutX="301.0" layoutY="25.0" prefHeight="26.0" prefWidth="107.0" text="Instruction Date" />
+                        <DatePicker fx:id="InstructionDateDP" layoutX="406.0" layoutY="25.0" prefHeight="26.0" prefWidth="150.0" />
+                        <Button layoutX="577.0" layoutY="24.0" mnemonicParsing="false" onAction="#AddInstructionOA" prefHeight="26.0" prefWidth="110.0" text="Add Instruction" />
+                        <Button layoutX="578.0" layoutY="54.0" mnemonicParsing="false" onAction="#Update2OA" prefHeight="26.0" prefWidth="110.0" text="Update" />
+                        <Button layoutX="578.0" layoutY="84.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="110.0" text="Clear" />
+                        <TableView fx:id="tableview2" layoutX="10.0" layoutY="138.0" prefHeight="225.0" prefWidth="682.0">
+                          <columns>
+                            <TableColumn fx:id="InstructionIDTableview" prefWidth="112.80005264282227" text="Instruction ID" />
+                            <TableColumn fx:id="typTableview" prefWidth="108.800048828125" text="Type" />
+                              <TableColumn fx:id="fcinstructioncurrencyTableview" prefWidth="145.5999755859375" text="Currency" />
+                              <TableColumn fx:id="amountTableview" prefWidth="139.99996948242188" text="Amount" />
+                              <TableColumn fx:id="instrumentdateTableview" prefWidth="174.4000244140625" text="Instruction Date" />
+                          </columns>
+                        </TableView>
+                     </children></AnchorPane>
+            </content>
+          </Tab>
+            <Tab fx:id="reserveleaderTP" onSelectionChanged="#UpdateOA" text="Reserve Leaders">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutX="21.0" layoutY="21.0" prefHeight="26.0" prefWidth="114.0" text="Currency Code" />
+                        <Label layoutX="21.0" layoutY="51.0" prefHeight="26.0" prefWidth="114.0" text="Reserve Balence" />
+                        <TextField fx:id="reserveCurrencycodeTF" layoutX="124.0" layoutY="21.0" />
+                        <TextField fx:id="ReserveBalenceTF" layoutX="124.0" layoutY="52.0" />
+                        <Label layoutX="296.0" layoutY="21.0" prefHeight="26.0" prefWidth="114.0" text="As of Date" />
+                        <DatePicker fx:id="AsofDateDP" layoutX="399.0" layoutY="21.0" prefHeight="26.0" prefWidth="149.0" />
+                        <Button layoutX="575.0" layoutY="21.0" mnemonicParsing="false" onAction="#AddRecordOA" prefHeight="26.0" prefWidth="110.0" text="Add record" />
+                        <Button layoutX="575.0" layoutY="51.0" mnemonicParsing="false" onAction="#Update3OA" prefHeight="26.0" prefWidth="110.0" text="Update" />
+                        <Button layoutX="575.0" layoutY="81.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="110.0" text="Clear" />
+                        <TableView fx:id="tableview3" layoutX="14.0" layoutY="142.0" prefHeight="230.0" prefWidth="674.0">
+                          <columns>
+                            <TableColumn fx:id="reverseCurrencyTableview" prefWidth="187.20001792907715" text="Currency" />
+                              <TableColumn fx:id="ReservebalenceTableview" prefWidth="244.79998779296875" text="Reserve balence" />
+                              <TableColumn fx:id="asofdateTableview" prefWidth="242.39999389648438" text="As of date" />
+                          </columns>
+                        </TableView>
+                     </children></AnchorPane>
+               </content>
+            </Tab>
+            <Tab fx:id="purchaseTP" text="Purchases">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutX="24.0" layoutY="24.0" prefHeight="18.0" prefWidth="95.0" text="Purchase ID" />
+                        <TextField fx:id="purchaseIDTF" layoutX="119.0" layoutY="20.0" />
+                        <Label layoutX="24.0" layoutY="54.0" prefHeight="18.0" prefWidth="95.0" text="Currency Code" />
+                        <TextField fx:id="purchasecurrencycodeTf" layoutX="119.0" layoutY="50.0" />
+                        <Label layoutX="297.0" layoutY="24.0" prefHeight="18.0" prefWidth="95.0" text="Amount" />
+                        <TextField fx:id="AmountTF2" layoutX="392.0" layoutY="20.0" />
+                        <Label layoutX="297.0" layoutY="54.0" prefHeight="18.0" prefWidth="95.0" text="Status" />
+                        <ComboBox fx:id="StatusCMB" layoutX="392.0" layoutY="50.0" prefWidth="150.0" />
+                        <Button layoutX="561.0" layoutY="19.0" mnemonicParsing="false" onAction="#AddpurchaseOA" prefHeight="26.0" prefWidth="131.0" text="Add purchase" />
+                        <Button layoutX="561.0" layoutY="50.0" mnemonicParsing="false" onAction="#UpdateOA" prefHeight="26.0" prefWidth="131.0" text="Update" />
+                        <Button layoutX="561.0" layoutY="80.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="131.0" text="Clear" />
+                        <TableView fx:id="tableview4" layoutX="11.0" layoutY="126.0" prefHeight="246.0" prefWidth="675.0">
+                          <columns>
+                            <TableColumn fx:id="purchaseDtableview" prefWidth="135.20001602172852" text="Purchase ID" />
+                            <TableColumn fx:id="purchasecurrencyTableview" prefWidth="76.0" text="Currency" />
+                              <TableColumn fx:id="amounttv" minWidth="0.0" prefWidth="99.99998474121094" text="Amount" />
+                              <TableColumn fx:id="purchasestatustv" prefWidth="98.39996337890625" text="Status" />
+                          </columns>
+                        </TableView>
+                     </children></AnchorPane>
+               </content>
+            </Tab>
+            <Tab fx:id="salesTP" text="Sales">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutX="29.0" layoutY="31.0" prefHeight="18.0" prefWidth="95.0" text="Sales ID" />
+                        <TextField fx:id="saleIdTf" layoutX="125.0" layoutY="28.0" />
+                        <Label fx:id="currencycodeTF" layoutX="29.0" layoutY="61.0" prefHeight="18.0" prefWidth="95.0" text="Currency Code" />
+                        <TextField fx:id="amountTF3" layoutX="382.0" layoutY="27.0" />
+                        <Label layoutX="286.0" layoutY="31.0" prefHeight="18.0" prefWidth="95.0" text="Amount" />
+                        <TextField fx:id="sellscurrencycodeTF" layoutX="125.0" layoutY="57.0" />
+                        <Label layoutX="293.0" layoutY="61.0" prefHeight="18.0" prefWidth="95.0" text="Status" />
+                        <ComboBox fx:id="StatusCMB1" layoutX="381.0" layoutY="57.0" prefWidth="150.0" />
+                        <Button layoutX="554.0" layoutY="27.0" mnemonicParsing="false" onAction="#AddsellOA" prefHeight="26.0" prefWidth="131.0" text="Add sell" />
+                        <Button layoutX="552.0" layoutY="55.0" mnemonicParsing="false" onAction="#UpdateOA" prefHeight="26.0" prefWidth="131.0" text="Update" />
+                        <Button layoutX="552.0" layoutY="84.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="131.0" text="Clear" />
+                        <TableView fx:id="tableview5" layoutX="11.0" layoutY="125.0" prefHeight="246.0" prefWidth="675.0">
+                           <columns>
+                              <TableColumn fx:id="sellDtableview1" prefWidth="135.20001602172852" text="sell ID" />
+                              <TableColumn fx:id="sellscurrencyTableview" prefWidth="76.0" text="Currency" />
+                              <TableColumn fx:id="amounttv1" minWidth="0.0" prefWidth="99.99998474121094" text="Amount" />
+                              <TableColumn fx:id="sellstatustv" prefWidth="98.39996337890625" text="Status" />
+                           </columns>
+                        </TableView>
+                     </children></AnchorPane>
+               </content>
+            </Tab>
+            <Tab fx:id="reservemotinorTP" text="Reserve monitor">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Label fx:id="currencycodeTF1" layoutX="30.0" layoutY="22.0" prefHeight="18.0" prefWidth="95.0" text="Currency Code" />
+                        <TextField fx:id="monitorcurrencycodeTF" layoutX="164.0" layoutY="18.0" />
+                        <DatePicker fx:id="FromdateDP" layoutX="163.0" layoutY="52.0" prefHeight="26.0" prefWidth="151.0" />
+                        <Button layoutX="552.0" layoutY="18.0" mnemonicParsing="false" onAction="#viewmovementOA" prefHeight="26.0" prefWidth="131.0" text="View Movement" />
+                        <Button layoutX="552.0" layoutY="52.0" mnemonicParsing="false" onAction="#ExportOA" prefHeight="26.0" prefWidth="131.0" text="Export" />
+                        <Button layoutX="552.0" layoutY="85.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="131.0" text="Clear" />
+                        <TableView fx:id="tableview6" layoutX="11.0" layoutY="125.0" prefHeight="246.0" prefWidth="675.0">
+                           <columns>
+                              <TableColumn fx:id="txnidTV" prefWidth="135.20001602172852" text="TXN Id" />
+                              <TableColumn fx:id="monitorcurrencyTableview" prefWidth="89.5999755859375" text="Currency" />
+                              <TableColumn fx:id="amounttv11" minWidth="0.0" prefWidth="123.19999694824219" text="Amount" />
+                              <TableColumn fx:id="Typetv" prefWidth="109.60003662109375" text="Type" />
+                              <TableColumn fx:id="balenceTv" prefWidth="122.39996337890625" text="Balence" />
+                              <TableColumn fx:id="date" prefWidth="98.39996337890625" text="Date" />
+                           </columns>
+                        </TableView>
+                        <DatePicker fx:id="monitorTodateDP" layoutX="163.0" layoutY="85.0" prefHeight="26.0" prefWidth="151.0" />
+                        <Label fx:id="currencycodeTF11" layoutX="30.0" layoutY="56.0" prefHeight="18.0" prefWidth="95.0" text="From date" />
+                        <Label fx:id="currencycodeTF111" layoutX="30.0" layoutY="86.0" prefHeight="18.0" prefWidth="95.0" text="To date" />
+                     </children></AnchorPane>
+               </content>
+            </Tab>
+            <Tab fx:id="authorisedealerTP" text="Authorise Dealer">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Label fx:id="currencycodeTF2" layoutX="14.0" layoutY="22.0" prefHeight="18.0" prefWidth="95.0" text="Dealer Code" />
+                        <Label layoutX="14.0" layoutY="58.0" prefHeight="18.0" prefWidth="95.0" text="Dealer Name" />
+                        <TextField fx:id="dealerNameTF" layoutX="95.0" layoutY="55.0" />
+                        <TextField fx:id="dealercodeTF" layoutX="95.0" layoutY="18.0" />
+                        <Label layoutX="266.0" layoutY="21.0" prefHeight="18.0" prefWidth="95.0" text="Status" />
+                        <ComboBox fx:id="StatusCMB11" layoutX="373.0" layoutY="18.0" prefWidth="150.0" />
+                        <Button layoutX="552.0" layoutY="18.0" mnemonicParsing="false" onAction="#AddDealerOA" prefHeight="26.0" prefWidth="131.0" text="Add dealer" />
+                        <Button layoutX="552.0" layoutY="55.0" mnemonicParsing="false" onAction="#UpdateOA" prefHeight="26.0" prefWidth="131.0" text="Update" />
+                        <Button layoutX="552.0" layoutY="89.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="131.0" text="Clear" />
+                        <TableView fx:id="tableview7" layoutX="11.0" layoutY="125.0" prefHeight="246.0" prefWidth="675.0">
+                           <columns>
+                              <TableColumn fx:id="dealercodeTV" prefWidth="135.20001602172852" text="Dealer Code" />
+                              <TableColumn fx:id="dealerNameTV" prefWidth="123.99998474121094" text="Dealer Name" />
+                              <TableColumn fx:id="statustv" prefWidth="98.39996337890625" text="Status" />
+                           </columns>
+                        </TableView>
+                     </children></AnchorPane>
+               </content>
+            </Tab>
+            <Tab fx:id="reportTP" text="Reports">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutX="14.0" layoutY="30.0" prefHeight="18.0" prefWidth="95.0" text="Report Type" />
+                        <ComboBox fx:id="reporttypeCMB" layoutX="105.0" layoutY="26.0" prefWidth="150.0" />
+                        <DatePicker fx:id="fromdateDP" layoutX="372.0" layoutY="26.0" prefHeight="26.0" prefWidth="151.0" />
+                        <Button layoutX="539.0" layoutY="26.0" mnemonicParsing="false" onAction="#GenerateReportOA" prefHeight="26.0" prefWidth="131.0" text="generate Report" />
+                        <Button layoutX="539.0" layoutY="76.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="131.0" text="Clear" />
+                        <TableView fx:id="tableview8" layoutX="11.0" layoutY="152.0" prefHeight="219.0" prefWidth="675.0">
+                           <columns>
+                              <TableColumn fx:id="reporttypeTV" prefWidth="135.20001602172852" text="Report type" />
+                              <TableColumn fx:id="reportIDTV" prefWidth="100.79997253417969" text="Report ID" />
+                              <TableColumn fx:id="PeriodTV" prefWidth="135.20001220703125" text="Period" />
+                              <TableColumn fx:id="GenerationONTV" prefWidth="194.39996337890625" text="Generation on" />
+                           </columns>
+                        </TableView>
+                        <DatePicker fx:id="reportTodateDP" layoutX="372.0" layoutY="75.0" prefHeight="26.0" prefWidth="151.0" />
+                        <Label layoutX="278.0" layoutY="78.0" prefHeight="18.0" prefWidth="95.0" text="To date" />
+                        <Label layoutX="278.0" layoutY="30.0" prefHeight="18.0" prefWidth="95.0" text="From date" />
+                     </children></AnchorPane>
+               </content>
+            </Tab>
+        </tabs>
+      </TabPane>
+   </children>
 </AnchorPane>

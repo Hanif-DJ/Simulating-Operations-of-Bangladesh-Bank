@@ -1,6 +1,10 @@
 package com.example.simulatingoperationsofbangladeshbank.arnob;
 
-public class ForeignExchangeOfficer {
+import javafx.event.ActionEvent;
+import javafx.event.Event;
+import javafx.scene.control.*;
+
+public class ForeignExchangeOfficerControllerVIew {
     @javafx.fxml.FXML
     private ComboBox transictionTypeCMB;
     @javafx.fxml.FXML
@@ -10,19 +14,11 @@ public class ForeignExchangeOfficer {
     @javafx.fxml.FXML
     private TableColumn reportIDTV;
     @javafx.fxml.FXML
-    private DatePicker ValidFromDP;
-    @javafx.fxml.FXML
     private TabPane tabpane;
     @javafx.fxml.FXML
     private TableColumn txnidTV;
     @javafx.fxml.FXML
-    private TableColumn countrypartytv1;
-    @javafx.fxml.FXML
-    private TableColumn rateidTableview;
-    @javafx.fxml.FXML
     private TextField sellrateTF;
-    @javafx.fxml.FXML
-    private TableColumn ValidFromTV;
     @javafx.fxml.FXML
     private ComboBox reporttypeCMB;
     @javafx.fxml.FXML
@@ -32,23 +28,17 @@ public class ForeignExchangeOfficer {
     @javafx.fxml.FXML
     private TableColumn fxratecurrencytableview;
     @javafx.fxml.FXML
-    private TextField countrypartyTF1;
-    @javafx.fxml.FXML
     private TextField amountTF3;
     @javafx.fxml.FXML
     private TextField monitorcurrencycodeTF;
     @javafx.fxml.FXML
     private TableColumn sellscurrencyTableview;
     @javafx.fxml.FXML
-    private TableColumn OpeningBalenceTableView;
-    @javafx.fxml.FXML
     private TableColumn sellstatustv;
     @javafx.fxml.FXML
     private Tab reportTP;
     @javafx.fxml.FXML
     private TextField purchaseIDTF;
-    @javafx.fxml.FXML
-    private TableColumn ChangesTableview;
     @javafx.fxml.FXML
     private TextField ReserveBalenceTF;
     @javafx.fxml.FXML
@@ -60,23 +50,13 @@ public class ForeignExchangeOfficer {
     @javafx.fxml.FXML
     private TableColumn sellDtableview1;
     @javafx.fxml.FXML
-    private TableColumn ledgeridtableview;
-    @javafx.fxml.FXML
-    private TextField OpeningBalenceTF;
-    @javafx.fxml.FXML
     private TableColumn amounttv11;
     @javafx.fxml.FXML
     private TextField buyrateTF;
     @javafx.fxml.FXML
-    private TableColumn ValidTOTV;
-    @javafx.fxml.FXML
     private TableColumn dealercodeTV;
     @javafx.fxml.FXML
-    private TableColumn countrypartytv;
-    @javafx.fxml.FXML
     private TableColumn purchaseDtableview;
-    @javafx.fxml.FXML
-    private DatePicker ValidTODP;
     @javafx.fxml.FXML
     private TableColumn Typetv;
     @javafx.fxml.FXML
@@ -90,19 +70,11 @@ public class ForeignExchangeOfficer {
     @javafx.fxml.FXML
     private DatePicker InstructionDateDP;
     @javafx.fxml.FXML
-    private TableColumn ratesourceTableview;
-    @javafx.fxml.FXML
     private DatePicker fromdateDP;
-    @javafx.fxml.FXML
-    private TextField countrypartyTF;
-    @javafx.fxml.FXML
-    private TableColumn selldatetv1;
     @javafx.fxml.FXML
     private TextField AmountTF2;
     @javafx.fxml.FXML
     private TextField AmountTF1;
-    @javafx.fxml.FXML
-    private TextField ChangeTF;
     @javafx.fxml.FXML
     private Tab reservemotinorTP;
     @javafx.fxml.FXML
@@ -116,23 +88,15 @@ public class ForeignExchangeOfficer {
     @javafx.fxml.FXML
     private TableColumn reverseCurrencyTableview;
     @javafx.fxml.FXML
-    private TextField ratesourceTF;
-    @javafx.fxml.FXML
     private TableView tableview2;
     @javafx.fxml.FXML
-    private TextField RemakeTF;
-    @javafx.fxml.FXML
     private TableView tableview1;
-    @javafx.fxml.FXML
-    private TableColumn licenceNoTV;
     @javafx.fxml.FXML
     private TextField dealercodeTF;
     @javafx.fxml.FXML
     private TableColumn dealerNameTV;
     @javafx.fxml.FXML
     private TableColumn PeriodTV;
-    @javafx.fxml.FXML
-    private TableColumn purchasedatetv;
     @javafx.fxml.FXML
     private TableColumn typTableview;
     @javafx.fxml.FXML
@@ -142,15 +106,9 @@ public class ForeignExchangeOfficer {
     @javafx.fxml.FXML
     private TableColumn buyrateTableview;
     @javafx.fxml.FXML
-    private TextField CountrypartyTF;
-    @javafx.fxml.FXML
-    private TextField licenceNoTF;
-    @javafx.fxml.FXML
     private TableColumn GenerationONTV;
     @javafx.fxml.FXML
     private TextField reserveCurrencycodeTF;
-    @javafx.fxml.FXML
-    private TableColumn reportcurrencyTV;
     @javafx.fxml.FXML
     private TableColumn purchasecurrencyTableview;
     @javafx.fxml.FXML
@@ -192,17 +150,7 @@ public class ForeignExchangeOfficer {
     @javafx.fxml.FXML
     private TableColumn monitorcurrencyTableview;
     @javafx.fxml.FXML
-    private ComboBox CurrencyCodeCMB;
-    @javafx.fxml.FXML
-    private TableColumn referencerateTableview;
-    @javafx.fxml.FXML
-    private TableColumn fxinstructionstatusTableview;
-    @javafx.fxml.FXML
     private Tab authorisedealerTP;
-    @javafx.fxml.FXML
-    private DatePicker purchaseDateDP;
-    @javafx.fxml.FXML
-    private DatePicker sellDateDP1;
     @javafx.fxml.FXML
     private TableColumn ReservebalenceTableview;
     @javafx.fxml.FXML
@@ -212,15 +160,11 @@ public class ForeignExchangeOfficer {
     @javafx.fxml.FXML
     private TextField dealerNameTF;
     @javafx.fxml.FXML
-    private TextField referencerateTF;
-    @javafx.fxml.FXML
     private Tab reserveleaderTP;
     @javafx.fxml.FXML
     private TextField purchasecurrencycodeTf;
     @javafx.fxml.FXML
     private TextField sellscurrencycodeTF;
-    @javafx.fxml.FXML
-    private TextField NotesTF;
     @javafx.fxml.FXML
     private DatePicker monitorTodateDP;
     @javafx.fxml.FXML
