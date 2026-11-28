@@ -6,6 +6,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.io.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 public class ExecutiveDirectorController {
@@ -151,6 +152,16 @@ public class ExecutiveDirectorController {
     private TableColumn<U3G8_ForwardingRecord, String> g8MatterIdCol;
     @javafx.fxml.FXML
     private ComboBox<String> g2StatusComboBox;
+    @javafx.fxml.FXML
+    private TextField g3AttachmentsTextField;
+    @javafx.fxml.FXML
+    private ComboBox<String> g4StatusComboBox;
+    @javafx.fxml.FXML
+    private TextField g7ReportIdTextField;
+    @javafx.fxml.FXML
+    private DatePicker g8SentAtDP;
+    @javafx.fxml.FXML
+    private ComboBox<String> g8StatusComboBox;
 
     /*ArrayLists for loading objects from .bin files for U3G1 to U3G8*/
     private ArrayList<U3G1_Department> deptList = new ArrayList<>();
@@ -161,8 +172,6 @@ public class ExecutiveDirectorController {
     private ArrayList<U3G6_PerformanceRecord> perfmList = new ArrayList<>();
     private ArrayList<U3G7_DepartmentProgressReport> reportList = new ArrayList<>();
     private ArrayList<U3G8_ForwardingRecord> forwardList = new ArrayList<>();
-
-
 
     @javafx.fxml.FXML
     public void initialize() {
@@ -175,6 +184,7 @@ public class ExecutiveDirectorController {
         g5FilterStatusComboBox.getItems().addAll("All", "Pending", "Completed");
         g6PeriodComboBox.getItems().addAll("Q1-2026", "Q2-2026", "Q3-2026", "Q4-2026");
         g7PeriodComboBox.getItems().addAll("Q1-2026", "Q2-2026", "Q3-2026", "Q4-2026");
+        g8StatusComboBox.getItems().addAll("Forwarded", "Still Pending", "On Progress");
 
         /*U3G1_Department: String departmentId, String name, String headId, String status*/
         g1DeptIdCol.setCellValueFactory(new PropertyValueFactory<>("departmentId"));
@@ -237,12 +247,13 @@ public class ExecutiveDirectorController {
 
         loadDepartments();
         loadTasks();
-        /*loadSubmissions();
-        loadRequests();
+        loadSubmissions();
+        loadApprovedRequests();
+        loadRejectedRequests();
         loadCompletions();
         loadPerformanceRecords();
         loadProgressReports();
-        loadForwardingRecords();*/
+        loadForwardingRecords();
     }
 
     @javafx.fxml.FXML
@@ -313,14 +324,173 @@ public class ExecutiveDirectorController {
 
     @javafx.fxml.FXML
     public void handleG8ForwardButton(ActionEvent actionEvent) {
+        /*U3G8 ForwardButton*/
+        /*String forwardId, String matterId, String note, String sentAt*/
+
+        U3G8_ForwardingRecord fr = new U3G8_ForwardingRecord(
+                g8ForwardIdTextField.getText(),
+                g8MatterIdTextField.getText(),
+                g8NoteTextArea.getText(),
+                LocalDateTime.now().toString(),
+                g8StatusComboBox.getValue()
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U3G8_ForwardingRecord.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(fr);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadForwardingRecords();
+    }
+
+    private void loadForwardingRecords() {
+        forwardList.clear();
+        File f = new File("U3G8_ForwardingRecord.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    U3G8_ForwardingRecord fr = (U3G8_ForwardingRecord) ois.readObject();
+                    forwardList.add(fr);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g8ForwardTableView.getItems().clear();
+        g8ForwardTableView.getItems().addAll(forwardList);
     }
 
     @javafx.fxml.FXML
     public void handleG4ApproveButton(ActionEvent actionEvent) {
+        /*U3G4 ApproveButton*/
+        /*String requestId, String requesterId, String status*/
+        U3G4_RoutineRequest rr = new U3G4_RoutineRequest(
+                g4RequestIdTextField.getText(),
+                g4RequesterIdTextField.getText(),
+                g4StatusComboBox.getValue()
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U3G4_RoutineRequest.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(rr);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadApprovedRequests();
     }
+
+    private void loadApprovedRequests() {
+        reqList.clear();
+        File f = new File("U3G4_RoutineRequest.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                   U3G4_RoutineRequest rr = (U3G4_RoutineRequest) ois.readObject();
+                    reqList.add(rr);
+                }
+            }
+        } catch (Exception e) {
+            //
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g4RequestTableView.getItems().clear();
+        g4RequestTableView.getItems().addAll(reqList);
+    }
+
+
 
     @javafx.fxml.FXML
     public void handleG5VerifySelectedTaskCompletionButton(ActionEvent actionEvent) {
+        /*U3G5 TaskCompletionButton*/
+        U3G5_TaskCompletion selected = g5MonitorTableView.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            if (selected.verifyCompletion()) {
+                g5SummaryLabel.setText("Task " + selected.getTaskId() + " is already Completed!");
+            } else {
+                selected.setStatus("Completed");
+                g5MonitorTableView.refresh();
+                g5SummaryLabel.setText("Verified & marked Completed: " + selected.getTaskId());
+            }
+        }
+    }
+
+    private void loadCompletions() {
+        completionList.clear();
+        File f = new File("U3G5_TaskCompletion.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    U3G5_TaskCompletion tc = (U3G5_TaskCompletion) ois.readObject();
+                    completionList.add(tc);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g5MonitorTableView.getItems().clear();
+        g5MonitorTableView.getItems().addAll(completionList);
     }
 
     @javafx.fxml.FXML
@@ -392,18 +562,255 @@ public class ExecutiveDirectorController {
 
     @javafx.fxml.FXML
     public void handleG7GenerateProgressReportButton(ActionEvent actionEvent) {
+        /*U3G7 ProgressReportButton*/
+        /*String reportId, String period, int completedCount,
+         int pendingCount, int overdueCount*/
+        U3G7_DepartmentProgressReport r = new U3G7_DepartmentProgressReport(
+                g7ReportIdTextField.getText(),
+                g7PeriodComboBox.getValue(),
+                Integer.parseInt(g7CompletedTextField.getText()),
+                Integer.parseInt(g7PendingTextField.getText()),
+                Integer.parseInt(g7OverdueTextField.getText())
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U3G7_DepartmentProgressReport.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(r);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadProgressReports();
+    }
+
+    private void loadProgressReports() {
+        reportList.clear();
+        File f = new File("U3G7_DepartmentProgressReport.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    U3G7_DepartmentProgressReport r = (U3G7_DepartmentProgressReport) ois.readObject();
+                    reportList.add(r);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of the file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g7ReportTableView.getItems().clear();
+        g7ReportTableView.getItems().addAll(reportList);
     }
 
     @javafx.fxml.FXML
     public void handleG4RejectButton(ActionEvent actionEvent) {
+        /*U3G4 RejectButton*/
+        /*String requestId, String requesterId, String status*/
+        U3G4_RoutineRequest rr = new U3G4_RoutineRequest(
+                g4RequestIdTextField.getText(),
+                g4RequesterIdTextField.getText(),
+                g4StatusComboBox.getValue()
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U3G4_RoutineRequest.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(rr);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadRejectedRequests();
+    }
+
+    private void loadRejectedRequests() {
+        reqList.clear();
+        File f = new File("U3G4_RoutineRequest.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    U3G4_RoutineRequest rr = (U3G4_RoutineRequest) ois.readObject();
+                    reqList.add(rr);
+                }
+            }
+        } catch (Exception e) {
+            //
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g4RequestTableView.getItems().clear();
+        g4RequestTableView.getItems().addAll(reqList);
     }
 
     @javafx.fxml.FXML
     public void handleG6AddAndUpdateRecordButton(ActionEvent actionEvent) {
+        /*U3G6 UpdateRecordButton*/
+        /*String recordId, String period, String metrics, String editedBy*/
+        U3G6_PerformanceRecord pr = new U3G6_PerformanceRecord(
+                g6RecordIdTextField.getText(),
+                g6PeriodComboBox.getValue(),
+                g6MetricsTextField.getText(),
+                g6EditedByTextField.getText()
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U3G6_PerformanceRecord.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(pr);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadPerformanceRecords();
+    }
+
+    private void loadPerformanceRecords() {
+        perfmList.clear();
+        File f = new File("U3G6_PerformanceRecord.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    U3G6_PerformanceRecord pr = (U3G6_PerformanceRecord) ois.readObject();
+                    perfmList.add(pr);
+                }
+            }
+        } catch (Exception e) {
+            //
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g6PerformanceTableView.getItems().clear();
+        g6PerformanceTableView.getItems().addAll(perfmList);
     }
 
     @javafx.fxml.FXML
     public void handleG3ReviewButton(ActionEvent actionEvent) {
+        /*U3G3 ReviewButton*/
+        /*String submissionId, String submitterId, String attachments, String status*/
+        U3G3_WorkSubmission ws = new U3G3_WorkSubmission(
+                g3SubIdTextField.getText(),
+                g3SubmitterIdTextField.getText(),
+                g3AttachmentsTextField.getText(),
+                g3StatusComboBox.getValue()
+        );
+
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U3G3_WorkSubmission.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(ws);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        loadSubmissions();
+    }
+
+    private void loadSubmissions() {
+        subList.clear();
+        File f = new File("U3G3_WorkSubmission.bin");
+        FileInputStream fis = null;
+        ObjectInputStream ois = null;
+        try {
+            if (f.exists()) {
+                fis = new FileInputStream(f);
+                ois = new ObjectInputStream(fis);
+                while (true) {
+                    U3G3_WorkSubmission ws = (U3G3_WorkSubmission) ois.readObject();
+                    subList.add(ws);
+                }
+            }
+        } catch (Exception e) {
+            // Reached end of file
+        } finally {
+            try {
+                if (ois != null) ois.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        g3SubmissionTableView.getItems().clear();
+        g3SubmissionTableView.getItems().addAll(subList);
     }
 
     @javafx.fxml.FXML
