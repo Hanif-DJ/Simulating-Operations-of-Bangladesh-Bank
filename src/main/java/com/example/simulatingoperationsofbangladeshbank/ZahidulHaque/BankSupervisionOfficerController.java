@@ -3,6 +3,7 @@ package com.example.simulatingoperationsofbangladeshbank.ZahidulHaque;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.AnchorPane;
 
 import java.io.*;
 import java.time.LocalDate;
@@ -161,6 +162,24 @@ public class BankSupervisionOfficerController {
     private ComboBox<String> g2StatusComboBox;
     @javafx.fxml.FXML
     private ComboBox<String> g8StatusComboBox;
+    @javafx.fxml.FXML
+    private AnchorPane g3AnchorPane;
+    @javafx.fxml.FXML
+    private AnchorPane g7AnchorPane;
+    @javafx.fxml.FXML
+    private AnchorPane g4AnchorPane;
+    @javafx.fxml.FXML
+    private AnchorPane g1AnchorPane;
+    @javafx.fxml.FXML
+    private AnchorPane g8AnchorPane;
+    @javafx.fxml.FXML
+    private AnchorPane u4AnchorPane;
+    @javafx.fxml.FXML
+    private AnchorPane g5AnchorPane;
+    @javafx.fxml.FXML
+    private AnchorPane g2AnchorPane;
+    @javafx.fxml.FXML
+    private AnchorPane g6AnchorPane;
 
     /*ArrayLists for loading objects from .bin files for U4G1 to U4G8*/
     private ArrayList<U4G1_CommercialBank> bankList = new ArrayList<>();
