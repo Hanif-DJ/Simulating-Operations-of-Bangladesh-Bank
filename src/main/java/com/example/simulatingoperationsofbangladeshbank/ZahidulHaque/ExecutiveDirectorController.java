@@ -201,6 +201,7 @@ public class ExecutiveDirectorController {
         g2PriorityComboBox.getItems().addAll("High", "Medium", "Low");
         g2StatusComboBox.getItems().addAll("Pending", "Completed", "On Progress");
         g3StatusComboBox.getItems().addAll("Approved", "Needs Revision", "Rejected");
+        g4StatusComboBox.getItems().addAll("Approved", "Rejected");
         g5FilterStatusComboBox.getItems().addAll("All", "Pending", "Completed");
         g6PeriodComboBox.getItems().addAll("Q1-2026", "Q2-2026", "Q3-2026", "Q4-2026");
         g7PeriodComboBox.getItems().addAll("Q1-2026", "Q2-2026", "Q3-2026", "Q4-2026");
