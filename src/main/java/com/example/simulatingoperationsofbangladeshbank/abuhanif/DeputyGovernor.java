@@ -1,4 +1,6 @@
-package com.example.simulatingoperationsofbangladeshbank;
+package com.example.simulatingoperationsofbangladeshbank.abuhanif;
+
+import com.example.simulatingoperationsofbangladeshbank.User;
 
 public class DeputyGovernor extends User {
     private String assignedDivision;

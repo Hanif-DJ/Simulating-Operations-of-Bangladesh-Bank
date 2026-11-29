@@ -1,6 +1,8 @@
-package com.example.simulatingoperationsofbangladeshbank;
+package com.example.simulatingoperationsofbangladeshbank.abuhanif;
 
-public class Governor extends User  {
+import com.example.simulatingoperationsofbangladeshbank.User;
+
+public class Governor extends User {
     private String officeTerm;
     public Governor(String userId, String name, String password, String officeTerm) {
         super(userId, name, password, "Governor");

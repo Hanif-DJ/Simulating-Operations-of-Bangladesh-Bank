@@ -5,4 +5,6 @@ module com.example.simulatingoperationsofbangladeshbank {
 
     opens com.example.simulatingoperationsofbangladeshbank to javafx.fxml;
     exports com.example.simulatingoperationsofbangladeshbank;
+    exports com.example.simulatingoperationsofbangladeshbank.abuhanif;
+    opens com.example.simulatingoperationsofbangladeshbank.abuhanif to javafx.fxml;
 }
