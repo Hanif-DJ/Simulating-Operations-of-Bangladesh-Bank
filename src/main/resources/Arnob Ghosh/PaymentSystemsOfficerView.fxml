@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="444.0" prefWidth="764.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.simulatingoperationsofbangladeshbank.arnob.PaymentSystemsOfficerControllerView">
+   <children>
+      <Label layoutX="14.0" layoutY="15.0" prefHeight="26.0" prefWidth="429.0" text="Bangladesh Bank - Payment System Officer ( user 8)">
+         <font>
+            <Font name="System Bold" size="16.0" />
+         </font>
+      </Label>
+      <TabPane fx:id="tabpane" layoutX="8.0" layoutY="51.0" prefHeight="378.0" prefWidth="747.0" tabClosingPolicy="UNAVAILABLE">
+         <tabs>
+            <Tab fx:id="participantTP" text="Participants">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="366.0" prefWidth="747.0">
+                     <children>
+                        <Label layoutX="28.0" layoutY="22.0" prefHeight="18.0" prefWidth="95.0" text="Institute Name" />
+                        <Label layoutX="28.0" layoutY="52.0" prefHeight="18.0" prefWidth="95.0" text="Participant Code" />
+                        <TextField fx:id="instituteNameTF" layoutX="124.0" layoutY="18.0" prefHeight="26.0" prefWidth="145.0" />
+                        <TextField fx:id="participantCodeTF" layoutX="123.0" layoutY="49.0" prefHeight="26.0" prefWidth="146.0" />
+                        <Label layoutX="303.0" layoutY="23.0" prefHeight="18.0" prefWidth="95.0" text="participant Type" />
+                        <Label layoutX="303.0" layoutY="53.0" prefHeight="18.0" prefWidth="95.0" text="Status" />
+                        <Button layoutX="599.0" layoutY="19.0" mnemonicParsing="false" onAction="#addOA" prefHeight="26.0" prefWidth="108.0" text="Add " />
+                        <Button layoutX="599.0" layoutY="50.0" mnemonicParsing="false" onAction="#UpdateOA" prefHeight="26.0" prefWidth="108.0" text="Update" />
+                        <Button layoutX="599.0" layoutY="81.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="108.0" text="Clear" />
+                        <TableView fx:id="participanttableview" layoutX="28.0" layoutY="120.0" prefHeight="200.0" prefWidth="697.0">
+                           <columns>
+                              <TableColumn fx:id="participantIDTV" prefWidth="127.20000457763672" text="Participant ID" />
+                              <TableColumn fx:id="participantcodeTV" prefWidth="137.60000610351562" text="Participant Code" />
+                              <TableColumn fx:id="ParticipantTypeTV" prefWidth="135.2000732421875" text="participant Type" />
+                              <TableColumn fx:id="InstitutenameTV" prefWidth="143.99996948242188" text="Institute Name" />
+                              <TableColumn fx:id="participantStatusTV" prefWidth="154.39990234375" text="Status" />
+                           </columns>
+                        </TableView>
+                        <ComboBox fx:id="ParticipantTypeCMB" layoutX="413.0" layoutY="20.0" prefWidth="150.0" />
+                        <ComboBox fx:id="StausCMB" layoutX="413.0" layoutY="49.0" prefWidth="150.0" />
+                     </children>
+                  </AnchorPane>
+               </content>
+            </Tab>
+            <Tab fx:id="InitiatePaymentTP" text="Initiate Payment">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutX="26.0" layoutY="25.0" prefHeight="26.0" prefWidth="107.0" text="Payment Type" />
+                        <ComboBox fx:id="paymentTypeCMB" layoutX="132.0" layoutY="25.0" prefWidth="150.0" />
+                        <Label layoutX="26.0" layoutY="66.0" prefHeight="26.0" prefWidth="107.0" text="Amount (BDT)" />
+                        <TextField fx:id="AmountTF" layoutX="132.0" layoutY="66.0" />
+                        <Label layoutX="301.0" layoutY="25.0" prefHeight="26.0" prefWidth="107.0" text="value date" />
+                        <DatePicker fx:id="valueDateDP" layoutX="406.0" layoutY="25.0" prefHeight="26.0" prefWidth="150.0" />
+                        <Button layoutX="577.0" layoutY="24.0" mnemonicParsing="false" onAction="#paymentOA" prefHeight="26.0" prefWidth="110.0" text="payment" />
+                        <Button layoutX="578.0" layoutY="64.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="110.0" text="Clear" />
+                        <TableView fx:id="initiatetableview" layoutX="26.0" layoutY="110.0" prefHeight="225.0" prefWidth="682.0">
+                           <columns>
+                              <TableColumn fx:id="initiatepaymentIDTV" prefWidth="151.20003700256348" text="Payment ID" />
+                              <TableColumn fx:id="PaymentTypeTV" prefWidth="147.99993896484375" text="Payment Type" />
+                              <TableColumn fx:id="initiateamountTableview" prefWidth="112.0" text="Amount" />
+                              <TableColumn fx:id="initiateValueDateTV" prefWidth="136.80007934570312" text="Value Date" />
+                              <TableColumn fx:id="initiatestatusTableview" prefWidth="134.40008544921875" text="Status" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </AnchorPane>
+               </content>
+            </Tab>
+            <Tab fx:id="VerifyPaymentTP" onSelectionChanged="#UpdateOA" text="Verify payment">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutX="21.0" layoutY="21.0" prefHeight="26.0" prefWidth="114.0" text="payment ID" />
+                        <TextField fx:id="paymentIIDTF" layoutX="124.0" layoutY="21.0" />
+                        <Label layoutX="296.0" layoutY="21.0" prefHeight="26.0" prefWidth="114.0" text="validation" />
+                        <Button layoutX="575.0" layoutY="21.0" mnemonicParsing="false" onAction="#VerifyOA" prefHeight="26.0" prefWidth="110.0" text="verify" />
+                        <Button layoutX="575.0" layoutY="59.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="110.0" text="Clear" />
+                        <TableView fx:id="verifytableview" layoutX="16.0" layoutY="105.0" prefHeight="230.0" prefWidth="674.0">
+                           <columns>
+                              <TableColumn fx:id="veriifypaymentIDTV" prefWidth="146.39998817443848" text="payment Id" />
+                              <TableColumn fx:id="verifyAmountTV" prefWidth="196.0" text="Amount" />
+                              <TableColumn fx:id="verifyValueDateTV" prefWidth="156.80001831054688" text="Value date" />
+                              <TableColumn fx:id="verifyStatusTV" prefWidth="177.5999755859375" text="status" />
+                           </columns>
+                        </TableView>
+                        <ComboBox fx:id="validationCMB" layoutX="367.0" layoutY="21.0" prefWidth="150.0" />
+                     </children>
+                  </AnchorPane>
+               </content>
+            </Tab>
+            <Tab fx:id="pendingPendingPaymentTP" text="pending Payment">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutX="67.0" layoutY="24.0" prefHeight="18.0" prefWidth="95.0" text="from Date" />
+                        <Label layoutX="67.0" layoutY="54.0" prefHeight="18.0" prefWidth="95.0" text="To date" />
+                        <DatePicker fx:id="fromdateDP" layoutX="211.0" layoutY="19.0" prefHeight="26.0" prefWidth="151.0" />
+                        <Button layoutX="561.0" layoutY="19.0" mnemonicParsing="false" onAction="#ViewpendingOA" prefHeight="26.0" prefWidth="131.0" text="view pending" />
+                        <Button layoutX="561.0" layoutY="59.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="131.0" text="Clear" />
+                        <TableView fx:id="pendingtableview" layoutX="24.0" layoutY="103.0" prefHeight="246.0" prefWidth="675.0">
+                           <columns>
+                              <TableColumn fx:id="pendingpaymentidTV" prefWidth="135.20001602172852" text="payment ID" />
+                              <TableColumn fx:id="amounttv" minWidth="0.0" prefWidth="178.4000244140625" text="Amount" />
+                              <TableColumn fx:id="pendingvaluedateTV" prefWidth="183.19998168945312" text="Value Date" />
+                              <TableColumn fx:id="pendingstatustv" prefWidth="177.60003662109375" text="Status" />
+                           </columns>
+                        </TableView>
+                        <DatePicker fx:id="TodateDP" layoutX="211.0" layoutY="50.0" prefHeight="26.0" prefWidth="151.0" />
+                     </children>
+                  </AnchorPane>
+               </content>
+            </Tab>
+            <Tab fx:id="SettlementTP" text="settlement">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutX="29.0" layoutY="31.0" prefHeight="18.0" prefWidth="95.0" text="Total Amount" />
+                        <TextField fx:id="totalamountTF" layoutX="125.0" layoutY="28.0" />
+                        <Label layoutX="286.0" layoutY="32.0" prefHeight="18.0" prefWidth="95.0" text="Settlement date" />
+                        <DatePicker fx:id="settlementdateDP" layoutX="384.0" layoutY="27.0" prefHeight="26.0" prefWidth="151.0" />
+                        <Button layoutX="554.0" layoutY="27.0" mnemonicParsing="false" onAction="#ConfirmOA" prefHeight="26.0" prefWidth="131.0" text="confirm" />
+                        <Button layoutX="554.0" layoutY="65.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="131.0" text="Clear" />
+                        <TableView fx:id="settlementtableview4" layoutX="11.0" layoutY="125.0" prefHeight="246.0" prefWidth="675.0">
+                           <columns>
+                              <TableColumn fx:id="settlementIDTV" prefWidth="135.20001602172852" text="settlement ID" />
+                              <TableColumn fx:id="settlementAmountTV" minWidth="0.0" prefWidth="162.39996337890625" text="Amount" />
+                              <TableColumn fx:id="settlementDateTV" prefWidth="185.5999755859375" text="settlement Date" />
+                              <TableColumn fx:id="settlementstatustv1" prefWidth="191.20004272460938" text="Status" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </AnchorPane>
+               </content>
+            </Tab>
+            <Tab fx:id="RejectedPaymentTP" text="rejected payment">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Label fx:id="currencycodeTF1" layoutX="30.0" layoutY="22.0" prefHeight="18.0" prefWidth="95.0" text="payment ID" />
+                        <TextField fx:id="paymentIDTF" layoutX="164.0" layoutY="18.0" />
+                        <Button layoutX="552.0" layoutY="18.0" mnemonicParsing="false" onAction="#markasrejectedOA" prefHeight="26.0" prefWidth="131.0" text="mark as rejected" />
+                        <Button layoutX="552.0" layoutY="52.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="131.0" text="Clear" />
+                        <TableView fx:id="rejectedtableview" layoutX="11.0" layoutY="125.0" prefHeight="246.0" prefWidth="675.0">
+                           <columns>
+                              <TableColumn fx:id="rejectedpaymentIDTV" prefWidth="135.20001602172852" text="payment ID" />
+                              <TableColumn fx:id="rejectedamounttv11" minWidth="0.0" prefWidth="188.7999267578125" text="Amount" />
+                              <TableColumn fx:id="rejectreasonTV" prefWidth="177.60006713867188" text="reject reason" />
+                              <TableColumn fx:id="date" prefWidth="173.5999755859375" text="Date" />
+                           </columns>
+                        </TableView>
+                        <Label fx:id="currencycodeTF11" layoutX="30.0" layoutY="56.0" prefHeight="18.0" prefWidth="95.0" text="Rejection reason" />
+                        <TextField fx:id="rejectionreasonTF" layoutX="164.0" layoutY="52.0" />
+                     </children>
+                  </AnchorPane>
+               </content>
+            </Tab>
+            <Tab fx:id="SettllementMonitorTP" text="settlement monitor">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutX="39.0" layoutY="34.0" prefHeight="18.0" prefWidth="95.0" text="Valid From" />
+                        <Label layoutX="39.0" layoutY="72.0" prefHeight="18.0" prefWidth="95.0" text="Valid To" />
+                        <DatePicker fx:id="ValidFromDP" layoutX="146.0" layoutY="31.0" prefHeight="26.0" prefWidth="151.0" />
+                        <Button layoutX="592.0" layoutY="30.0" mnemonicParsing="false" onAction="#AddDealerOA" prefHeight="26.0" prefWidth="131.0" text="Add dealer" />
+                        <Button layoutX="592.0" layoutY="68.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="131.0" text="Clear" />
+                        <TableView fx:id="monitortableview" layoutX="11.0" layoutY="125.0" prefHeight="246.0" prefWidth="717.0">
+                           <columns>
+                              <TableColumn fx:id="batchIDTV" prefWidth="135.20001602172852" text="Batch ID" />
+                              <TableColumn fx:id="monitorAmountTV" prefWidth="217.5999755859375" text="Amount" />
+                              <TableColumn fx:id="monitorsettlementDateTV" minWidth="0.0" prefWidth="195.20004272460938" text="Settlement Date" />
+                              <TableColumn fx:id="monitorstatustv" prefWidth="168.7999267578125" text="Status" />
+                           </columns>
+                        </TableView>
+                        <DatePicker fx:id="ValidTODP" layoutX="146.0" layoutY="68.0" prefHeight="26.0" prefWidth="151.0" />
+                     </children>
+                  </AnchorPane>
+               </content>
+            </Tab>
+            <Tab fx:id="reportTP" text="Reports">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutX="14.0" layoutY="30.0" prefHeight="18.0" prefWidth="95.0" text="Report Type" />
+                        <ComboBox fx:id="reporttypeCMB" layoutX="105.0" layoutY="26.0" prefWidth="150.0" />
+                        <DatePicker fx:id="reportfromdateDP" layoutX="372.0" layoutY="26.0" prefHeight="26.0" prefWidth="151.0" />
+                        <Button layoutX="539.0" layoutY="26.0" mnemonicParsing="false" onAction="#GenerateReportOA" prefHeight="26.0" prefWidth="131.0" text="generate Report" />
+                        <Button layoutX="539.0" layoutY="76.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="131.0" text="Clear" />
+                        <TableView fx:id="reporttableview" layoutX="11.0" layoutY="152.0" prefHeight="219.0" prefWidth="675.0">
+                           <columns>
+                              <TableColumn fx:id="reporttypeTV" prefWidth="135.20001602172852" text="Report type" />
+                              <TableColumn fx:id="reportIDTV" prefWidth="100.79997253417969" text="Report ID" />
+                              <TableColumn fx:id="currencyTV" minWidth="0.0" prefWidth="108.79998779296875" text="Currency" />
+                              <TableColumn fx:id="PeriodTV" prefWidth="135.20001220703125" text="Period" />
+                              <TableColumn fx:id="GenerationONTV" prefWidth="194.39996337890625" text="Generation on" />
+                           </columns>
+                        </TableView>
+                        <DatePicker fx:id="reportTodateDP" layoutX="372.0" layoutY="75.0" prefHeight="26.0" prefWidth="151.0" />
+                        <Label layoutX="278.0" layoutY="78.0" prefHeight="18.0" prefWidth="95.0" text="To date" />
+                        <Label layoutX="278.0" layoutY="30.0" prefHeight="18.0" prefWidth="95.0" text="From date" />
+                     </children>
+                  </AnchorPane>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </children>
+</AnchorPane>
