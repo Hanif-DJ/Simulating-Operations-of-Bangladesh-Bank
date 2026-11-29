@@ -17,6 +17,29 @@ public class U3G8_ForwardingRecord implements Serializable {
         this.status = status;
     }
 
+    public String getForwardId() {
+        return forwardId;
+    }
+
+    public String getMatterId() {
+        return matterId;
+    }
+
+    public String getNote() {
+        return note;
+    }
+
+    public String getSentAt() {
+        return sentAt;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
 
     @Override
     public String toString() {

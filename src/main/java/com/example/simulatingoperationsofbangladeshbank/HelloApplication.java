@@ -14,7 +14,7 @@ public class HelloApplication extends Application {
         /*User-3: ZahidulHaque/BankSupervisionOfficerView.fxml*/
         /*For User login: LoginView.fxml*/
         /*User: /com.example.simulatingoperationsofbangladeshbank*/
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("/com/example/simulatingoperationsofbangladeshbank/LoginView.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("/com.example.simulatingoperationsofbangladeshbank"));
         Scene scene = new Scene(fxmlLoader.load());
         stage.setTitle("BangladeshBank");
         stage.setScene(scene);

@@ -17,6 +17,26 @@ public class U3G7_DepartmentProgressReport implements Serializable {
         this.overdueCount = overdueCount;
     }
 
+    public String getReportId() {
+        return reportId;
+    }
+
+    public String getPeriod() {
+        return period;
+    }
+
+    public int getCompletedCount() {
+        return completedCount;
+    }
+
+    public int getPendingCount() {
+        return pendingCount;
+    }
+
+    public int getOverdueCount() {
+        return overdueCount;
+    }
+
     @Override
     public String toString() {
         return "U3G7_DepartmentProgressReport{" +
