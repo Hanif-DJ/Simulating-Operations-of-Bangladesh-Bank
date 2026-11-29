@@ -10,9 +10,13 @@ import java.io.IOException;
 public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
+        /*User-3: ZahidulHaque/ExecutiveDirectorView.fxml*/
+        /*User-3: ZahidulHaque/BankSupervisionOfficerView.fxml*/
+        /*For User login: LoginView.fxml*/
+        /*User: /com.example.simulatingoperationsofbangladeshbank*/
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("/com/example/simulatingoperationsofbangladeshbank/LoginView.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
-        stage.setTitle("Hello!");
+        stage.setTitle("BangladeshBank");
         stage.setScene(scene);
         stage.show();
     }
