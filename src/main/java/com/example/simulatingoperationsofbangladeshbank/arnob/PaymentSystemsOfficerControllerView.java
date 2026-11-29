@@ -44,7 +44,7 @@ public class PaymentSystemsOfficerControllerView {
     @javafx.fxml.FXML
     private TableView<U8G6_REJECTED_PAYMENT_QUEUE> rejectedtableview;
     @javafx.fxml.FXML
-    private TableColumn<U8G7_SETTLEMENT_MONITOR, float> monitorAmountTV;
+    private TableColumn<U8G7_SETTLEMENT_MONITOR, Float> monitorAmountTV;
     @javafx.fxml.FXML
     private TableColumn<U8G8_PAYMENT_SYSTEM_REPORTS, LocalDate> GenerationONTV;
     @javafx.fxml.FXML

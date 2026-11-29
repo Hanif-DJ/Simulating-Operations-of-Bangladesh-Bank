@@ -3,6 +3,7 @@ package com.example.simulatingoperationsofbangladeshbank.arnob;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 import javax.print.DocFlavor;
 import java.time.LocalDate;
@@ -184,6 +185,73 @@ public class ForeignExchangeOfficerControllerVIew {
     private ArrayList<U7G6_RESERVE_MOVEMENT_MONITOR> monitorlist = new ArrayList<>();
     private ArrayList<U7G7_AUTHORIZED_DEALER_REGISTER> dealerlist = new ArrayList<>();
     private ArrayList<U7G8_FX_ACTIVITY_REPORTS> reportlist = new ArrayList<>();
+
+    public void initialize() {
+
+        transictionTypeCMB.getItems().addAll("Purchase", "Sale");
+        StatusCMB.getItems().addAll("Pending", "Confirmed", "Rejected");
+        StatusCMB1.getItems().addAll("Pending", "Confirmed", "Rejected");
+        StatusCMB11.getItems().addAll("Pending", "Confirmed", "Rejected");
+        reporttypeCMB.getItems().addAll("FX Rate Report", "Reserve Report", "Transaction Report", "Dealer Report");
+
+
+        /* U7G1_Daily_FX_Rate_Register */
+        fxratecurrencytableview.setCellValueFactory(new PropertyValueFactory<>("currencyCode"));
+        buyrateTableview.setCellValueFactory(new PropertyValueFactory<>("buyRate"));
+        effectivedatetableview.setCellValueFactory(new PropertyValueFactory<>("effectiveDate"));
+
+
+        /* U7G2_FX_TRANSACTION_INSTRUCTIONS */
+        InstructionIDTableview.setCellValueFactory(new PropertyValueFactory<>("instructionID"));
+        fcinstructioncurrencyTableview.setCellValueFactory(new PropertyValueFactory<>("currencyCode"));
+        typTableview.setCellValueFactory(new PropertyValueFactory<>("transactionType"));
+        amountTableview.setCellValueFactory(new PropertyValueFactory<>("amount"));
+        instrumentdateTableview.setCellValueFactory(new PropertyValueFactory<>("instructionDate"));
+
+
+        /* U7G3_FOREIGN_RESERVE_LEDGER */
+        reverseCurrencyTableview.setCellValueFactory(new PropertyValueFactory<>("currencyCode"));
+        ReservebalenceTableview.setCellValueFactory(new PropertyValueFactory<>("reserveBalance"));
+        asofdateTableview.setCellValueFactory(new PropertyValueFactory<>("asOfDate"));
+
+
+        /* U7G4_FX_PURCHASES_AWAITING_CONFIRMATION */
+        purchaseiDtableview.setCellValueFactory(new PropertyValueFactory<>("purchaseID"));
+        purchasecurrencyTableview.setCellValueFactory(new PropertyValueFactory<>("purchaseCurrencyCode"));
+        purchasestatustv.setCellValueFactory(new PropertyValueFactory<>("purchaseStatus"));
+        amounttv.setCellValueFactory(new PropertyValueFactory<>("amount"));
+
+
+        /* U7G5_FX_SALES_AWAITING_CONFIRMATION */
+        sellIDtableview1.setCellValueFactory(new PropertyValueFactory<>("saleID"));
+        sellscurrencyTableview.setCellValueFactory(new PropertyValueFactory<>("salesCurrencyCode"));
+        sellstatustv.setCellValueFactory(new PropertyValueFactory<>("saleStatus"));
+        amounttv1.setCellValueFactory(new PropertyValueFactory<>("amount"));
+        sellratetableview.setCellValueFactory(new PropertyValueFactory<>("sellRate"));
+
+
+        /* U7G6_RESERVE_MOVEMENT_MONITOR */
+        txnidTV.setCellValueFactory(new PropertyValueFactory<>("transactionID"));
+        monitorcurrencyTableview.setCellValueFactory(new PropertyValueFactory<>("currencyCode"));
+        Typetv.setCellValueFactory(new PropertyValueFactory<>("movementType"));
+        amounttv11.setCellValueFactory(new PropertyValueFactory<>("amount"));
+        balenceTv.setCellValueFactory(new PropertyValueFactory<>("balance"));
+        date.setCellValueFactory(new PropertyValueFactory<>("date"));
+
+
+        /* U7G7_AUTHORIZED_DEALER_REGISTER */
+        dealercodeTV.setCellValueFactory(new PropertyValueFactory<>("dealerCode"));
+        dealerNameTV.setCellValueFactory(new PropertyValueFactory<>("dealerName"));
+        statustv.setCellValueFactory(new PropertyValueFactory<>("dealerStatus"));
+
+
+        /* U7G8_FX_ACTIVITY_REPORTS */
+        reportIDTV.setCellValueFactory(new PropertyValueFactory<>("reportID"));
+        reporttypeTV.setCellValueFactory(new PropertyValueFactory<>("reportType"));
+        PeriodTV.setCellValueFactory(new PropertyValueFactory<>("fromDate"));
+        GenerationONTV.setCellValueFactory(new PropertyValueFactory<>("generatedOn"));
+
+    }
 
 
     @javafx.fxml.FXML
