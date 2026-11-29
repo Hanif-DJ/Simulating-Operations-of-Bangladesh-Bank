@@ -1,9 +1,14 @@
 package com.example.simulatingoperationsofbangladeshbank.ZahidulHaque;
 
+import com.example.simulatingoperationsofbangladeshbank.HelloApplication;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
+import javafx.stage.Stage;
 
 import java.io.*;
 import java.time.LocalDate;
@@ -400,6 +405,8 @@ public class ExecutiveDirectorController {
                 LocalDateTime.now().toString(),
                 g8StatusComboBox.getValue()
         );
+        forwardList.add(fr);
+        g8ForwardTableView.getItems().add(fr);
 
         /* .bin files creation */
         File f = null;
@@ -564,6 +571,29 @@ public class ExecutiveDirectorController {
         completionList.add(tc);
         g5MonitorTableView.getItems().add(tc);
 
+        /* .bin files creation */
+        File f = null;
+        FileOutputStream fos = null;
+        ObjectOutputStream oos = null;
+        try {
+            f = new File("U3G5_TaskCompletion.bin");
+            if (f.exists()) {
+                fos = new FileOutputStream(f, true);
+                oos = new AppendableObjectOutputStream(fos);
+            } else {
+                fos = new FileOutputStream(f);
+                oos = new ObjectOutputStream(fos);
+            }
+            oos.writeObject(tc);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (oos != null) oos.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
 
         /*Validation with Alert*/
         U3G5_TaskCompletion selected = g5MonitorTableView.getSelectionModel().getSelectedItem();
@@ -587,18 +617,6 @@ public class ExecutiveDirectorController {
         }
     }
 
-    /*Adding items to ArrayList and showing it through TableView for .bin files*/
-    /*String taskId, String title, String assignedTo, LocalDate dueDate, String status*/
-    U3G5_TaskCompletion tc = new U3G5_TaskCompletion(
-            g5TaskIdTextField.getText(),
-            g5TitleTextField.getText(),
-            g5AssignedToTextField.getText(),
-            g5DueDateDP.getValue(),
-            g5StatusComboBox.getValue()
-    );
-
-
-    /* .bin files creation */
     private void loadCompletions() {
         completionList.clear();
         File f = new File("U3G5_TaskCompletion.bin");
@@ -703,6 +721,15 @@ public class ExecutiveDirectorController {
 
     @javafx.fxml.FXML
     public void handleSignOutButton(ActionEvent actionEvent) {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("LoginView.fxml"));
+            Scene scene = new Scene(fxmlLoader.load());
+            Stage stage = (Stage)((Node)actionEvent.getSource()).getScene().getWindow();
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @javafx.fxml.FXML
