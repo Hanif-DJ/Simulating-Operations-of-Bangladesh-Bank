@@ -5,5 +5,6 @@ module com.example.simulatingoperationsofbangladeshbank {
 
 
     opens com.example.simulatingoperationsofbangladeshbank to javafx.fxml;
+    opens com.example.simulatingoperationsofbangladeshbank.arnob to javafx.fxml;
     exports com.example.simulatingoperationsofbangladeshbank;
 }

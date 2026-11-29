@@ -2,6 +2,7 @@ package com.example.simulatingoperationsofbangladeshbank.arnob;
 
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -164,6 +165,74 @@ public class PaymentSystemsOfficerControllerView {
     private ArrayList<U8G6_REJECTED_PAYMENT_QUEUE> rejectionlist= new ArrayList<>();
     private ArrayList<U8G7_SETTLEMENT_MONITOR> settlementMonitorslist= new ArrayList<>();
     private ArrayList<U8G8_PAYMENT_SYSTEM_REPORTS> paymentSystemReportsList= new ArrayList<>();
+
+    public void initialize() {
+
+        ParticipantTypeCMB.getItems().addAll("Bank", "Financial Institution", "Other");
+        paymentTypeCMB.getItems().addAll("RTGS", "BEFTN", "NPSB");
+        reporttypeCMB.getItems().addAll("Payment Report", "Settlement Report", "Rejection Report");
+
+
+        /* U8G1_PAYMENT_PARTICIPANT_REGISTER */
+        participantIDTV.setCellValueFactory(new PropertyValueFactory<>("participantID"));
+        participantcodeTV.setCellValueFactory(new PropertyValueFactory<>("participantCode"));
+        ParticipantTypeTV.setCellValueFactory(new PropertyValueFactory<>("participantType"));
+        InstitutenameTV.setCellValueFactory(new PropertyValueFactory<>("instituteName"));
+        participantStatusTV.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+
+        /* U8G2_INTERBANK_PAYMENT_INITIATION */
+        initiatepaymentIDTV.setCellValueFactory(new PropertyValueFactory<>("paymentID"));
+        PaymentTypeTV.setCellValueFactory(new PropertyValueFactory<>("paymentType"));
+        initiateamountTableview.setCellValueFactory(new PropertyValueFactory<>("amount"));
+        initiateValueDateTV.setCellValueFactory(new PropertyValueFactory<>("valueDate"));
+        initiatestatusTableview.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+
+        /* U8G3_PAYMENTS_AWAITING_VERIFICATION */
+        veriifypaymentIDTV.setCellValueFactory(new PropertyValueFactory<>("paymentID"));
+        verifyAmountTV.setCellValueFactory(new PropertyValueFactory<>("amount"));
+        verifyValueDateTV.setCellValueFactory(new PropertyValueFactory<>("valueDate"));
+        verifyStatusTV.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+
+        /* U8G4_PENDING_PAYMENT_MONITOR */
+        pendingpaymentidTV.setCellValueFactory(new PropertyValueFactory<>("paymentID"));
+        amounttv.setCellValueFactory(new PropertyValueFactory<>("amount"));
+        pendingvaluedateTV.setCellValueFactory(new PropertyValueFactory<>("valueDate"));
+        pendingstatustv.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+
+        /* U8G5_SETTLEMENT_CONFIRMATIONS */
+        settlementIDTV.setCellValueFactory(new PropertyValueFactory<>("settlementID"));
+        settlementAmountTV.setCellValueFactory(new PropertyValueFactory<>("amount"));
+        settlementDateTV.setCellValueFactory(new PropertyValueFactory<>("settlementDate"));
+        settlementstatustv1.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+
+        /* U8G6_REJECTED_PAYMENT_QUEUE */
+        rejectedpaymentIDTV.setCellValueFactory(new PropertyValueFactory<>("paymentID"));
+        rejectedamounttv11.setCellValueFactory(new PropertyValueFactory<>("amount"));
+        rejectreasonTV.setCellValueFactory(new PropertyValueFactory<>("rejectionReason"));
+        date.setCellValueFactory(new PropertyValueFactory<>("date"));
+
+
+        /* U8G7_SETTLEMENT_MONITOR */
+        batchIDTV.setCellValueFactory(new PropertyValueFactory<>("batchID"));
+        monitorAmountTV.setCellValueFactory(new PropertyValueFactory<>("amount"));
+        monitorsettlementDateTV.setCellValueFactory(new PropertyValueFactory<>("settlementDate"));
+        monitorstatustv.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+
+        /* U8G8_PAYMENT_SYSTEM_REPORTS */
+        reportIDTV.setCellValueFactory(new PropertyValueFactory<>("reportID"));
+        reporttypeTV.setCellValueFactory(new PropertyValueFactory<>("reportType"));
+        currencyTV.setCellValueFactory(new PropertyValueFactory<>("currency"));
+        PeriodTV.setCellValueFactory(new PropertyValueFactory<>("period"));
+        GenerationONTV.setCellValueFactory(new PropertyValueFactory<>("generatedOn"));
+
+    }
+
 
 
     @javafx.fxml.FXML
