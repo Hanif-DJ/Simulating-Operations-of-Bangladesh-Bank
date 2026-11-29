@@ -6,6 +6,7 @@ import javafx.scene.control.*;
 
 import javax.print.DocFlavor;
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class ForeignExchangeOfficerControllerVIew {
     @javafx.fxml.FXML
@@ -174,6 +175,16 @@ public class ForeignExchangeOfficerControllerVIew {
     private TableColumn< U7G5_FX_SALES_AWAITING_CONFIRMATION, String> sellIDtableview1;
     @javafx.fxml.FXML
     private TableColumn<U7G4_FX_PURCHASES_AWAITING_CONFIRMATION, String> purchaseiDtableview;
+
+    private ArrayList<U7G1_Daily_FX_Rate_Register> ratelist = new ArrayList<>();
+    private ArrayList<U7G2_FX_TRANSACTION_INSTRUCTIONS> instructionlist = new ArrayList<>();
+    private ArrayList<U7G3_FOREIGN_RESERVE_LEDGER> ledgerlist = new ArrayList<>();
+    private ArrayList<U7G4_FX_PURCHASES_AWAITING_CONFIRMATION> purchaselist = new ArrayList<>();
+    private ArrayList<U7G5_FX_SALES_AWAITING_CONFIRMATION> selelist = new ArrayList<>();
+    private ArrayList<U7G6_RESERVE_MOVEMENT_MONITOR> monitorlist = new ArrayList<>();
+    private ArrayList<U7G7_AUTHORIZED_DEALER_REGISTER> dealerlist = new ArrayList<>();
+    private ArrayList<U7G8_FX_ACTIVITY_REPORTS> reportlist = new ArrayList<>();
+
 
     @javafx.fxml.FXML
     public void AddsellOA(ActionEvent actionEvent) {
