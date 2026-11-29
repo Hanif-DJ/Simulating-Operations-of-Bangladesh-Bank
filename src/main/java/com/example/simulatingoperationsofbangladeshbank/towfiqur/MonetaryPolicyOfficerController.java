@@ -1,12 +1,22 @@
 package com.example.simulatingoperationsofbangladeshbank.towfiqur;
 
+import com.example.simulatingoperationsofbangladeshbank.HelloApplication;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
+import javafx.stage.Stage;
 
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 
 public class MonetaryPolicyOfficerController {
@@ -249,14 +259,14 @@ public class MonetaryPolicyOfficerController {
 
 
     // 8-ta Goal-er jonno 8-ta Basic ArrayList
-    ArrayList<Object> g1List = new ArrayList<>();
-    ArrayList<Object> g2List = new ArrayList<>();
-    ArrayList<Object> g3List = new ArrayList<>();
-    ArrayList<Object> g4List = new ArrayList<>();
-    ArrayList<Object> g5List = new ArrayList<>();
-    ArrayList<Object> g6List = new ArrayList<>();
-    ArrayList<Object> g7List = new ArrayList<>();
-    ArrayList<Object> g8List = new ArrayList<>();
+    ArrayList<u5G1_RateDecison> rateDecisionList = new ArrayList<>();
+    ArrayList<u5G2_PolicyMettngs> mpcMeetingList = new ArrayList<>();
+    ArrayList<u5G3_MoneySupply> moneySupplyList = new ArrayList<>();
+    ArrayList<u5G4_Inflation> inflationList = new ArrayList<>();
+    ArrayList<u5G5_Instruments> instrumentList = new ArrayList<>();
+    ArrayList<u5G6_Comparison> trendComparisonList = new ArrayList<>();
+    ArrayList<u5G7_PolicyAnalysis> analysisReportList = new ArrayList<>();
+    ArrayList<u5G8_Recommendations> recommendationList = new ArrayList<>();
 
 
 
@@ -282,7 +292,7 @@ public class MonetaryPolicyOfficerController {
 
             // U5G1: Policy Rate Decision TableColumns
             g1ColDecisionId.setCellValueFactory(new PropertyValueFactory<>("decisionId"));
-            g1ColCycleId.setCellValueFactory(new PropertyValueFactory<>("reportingCycleId"));
+            g1ColCycleId.setCellValueFactory(new PropertyValueFactory<>("reportingCycle"));
             g1ColPolicyRate.setCellValueFactory(new PropertyValueFactory<>("policyRate"));
             g1ColDecisionDate.setCellValueFactory(new PropertyValueFactory<>("decisionDate"));
             g1ColStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
@@ -292,7 +302,7 @@ public class MonetaryPolicyOfficerController {
             g2ColMeetingDate.setCellValueFactory(new PropertyValueFactory<>("meetingDate"));
             g2ColAgenda.setCellValueFactory(new PropertyValueFactory<>("agenda"));
             g2ColParticipants.setCellValueFactory(new PropertyValueFactory<>("participants"));
-            g2ColLinkedDecision.setCellValueFactory(new PropertyValueFactory<>("linkedDecisionId"));
+            g2ColLinkedDecision.setCellValueFactory(new PropertyValueFactory<>("linkedDecisionRef"));
 
             // U5G3: Money Supply Stats TableColumns
             g3ColStatId.setCellValueFactory(new PropertyValueFactory<>("statId"));
@@ -316,7 +326,7 @@ public class MonetaryPolicyOfficerController {
             g5ColStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
 
             // U5G6: Trend & Period Comparison TableColumns
-            g6ColMetric.setCellValueFactory(new PropertyValueFactory<>("metric"));
+            g6ColMetric.setCellValueFactory(new PropertyValueFactory<>("indicatorType"));
             g6ColPeriod1Val.setCellValueFactory(new PropertyValueFactory<>("period1Value"));
             g6ColPeriod2Val.setCellValueFactory(new PropertyValueFactory<>("period2Value"));
             g6ColDifference.setCellValueFactory(new PropertyValueFactory<>("difference"));
@@ -333,9 +343,9 @@ public class MonetaryPolicyOfficerController {
             g8ColRecId.setCellValueFactory(new PropertyValueFactory<>("recommendationId"));
             g8ColRecipient.setCellValueFactory(new PropertyValueFactory<>("recipient"));
             g8ColPreparedDate.setCellValueFactory(new PropertyValueFactory<>("preparedDate"));
-            g8ColEdReview.setCellValueFactory(new PropertyValueFactory<>("edReviewStatus"));
-            g8ColDgReview.setCellValueFactory(new PropertyValueFactory<>("dgReviewStatus"));
-            g8ColGovDecision.setCellValueFactory(new PropertyValueFactory<>("govDecisionStatus"));
+            g8ColEdReview.setCellValueFactory(new PropertyValueFactory<>("edStatus"));
+            g8ColDgReview.setCellValueFactory(new PropertyValueFactory<>("dgStatus"));
+            g8ColGovDecision.setCellValueFactory(new PropertyValueFactory<>("governorStatus"));
 
         // Table-e ager save kora data load
         loadRateDecisions();
@@ -355,21 +365,36 @@ public class MonetaryPolicyOfficerController {
     // ==================== U5G1 ====================
     @FXML
     public void handleG1RecordRateDecision(ActionEvent actionEvent) {
-        u5G1_RateDecision pr = new u5G1_RateDecision(
+        /*U5G1 RecordRateDecision*/
+        /*Error Alert*/
+        if (g1DecisionIdField.getText().isEmpty() || g1ReportingCycleCombo.getValue() == null
+                || g1PolicyRateField.getText().isEmpty() || g1DecisionDatePicker.getValue() == null
+                || g1SourceDocRefField.getText().isEmpty() || g1StatusField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Rate Decision fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
+        u5G1_RateDecison pr = new u5G1_RateDecison(
                 g1DecisionIdField.getText(),
-                g1ReportingCycleCombo.getValue(),
                 Double.parseDouble(g1PolicyRateField.getText()),
                 g1DecisionDatePicker.getValue(),
+                g1ReportingCycleCombo.getValue(),
                 g1SourceDocRefField.getText(),
-                g1AnalystAssumptionsField.getText(),
-                g1StatusField.getText()
+                g1StatusField.getText(),
+                g1AnalystAssumptionsField.getText()
         );
+        rateDecisionList.add(pr);
+        g1DataTableView.getItems().add(pr);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
         try {
-            f = new File("U5G1_PolicyRateDecision.bin");
+            f = new File("U5G1_RateDecison.bin");
             if (f.exists()) {
                 fos = new FileOutputStream(f, true);
                 oos = new AppendableObjectOutputStream(fos);
@@ -392,7 +417,7 @@ public class MonetaryPolicyOfficerController {
 
     private void loadRateDecisions() {
         rateDecisionList.clear();
-        File f = new File("U5G1_PolicyRateDecision.bin");
+        File f = new File("U5G1_RateDecison.bin");
         FileInputStream fis = null;
         ObjectInputStream ois = null;
         try {
@@ -400,12 +425,12 @@ public class MonetaryPolicyOfficerController {
                 fis = new FileInputStream(f);
                 ois = new ObjectInputStream(fis);
                 while (true) {
-                    Object pr = ois.readObject();
+                    u5G1_RateDecison pr = (u5G1_RateDecison) ois.readObject();
                     rateDecisionList.add(pr);
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -420,51 +445,67 @@ public class MonetaryPolicyOfficerController {
     @FXML
     public void handleG1VerifyDecision(ActionEvent actionEvent) {
         loadRateDecisions();
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Decision verified against source document: " + g1SourceDocRefField.getText());
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Decision verified against source document: " + g1SourceDocRefField.getText());
+        alert.showAndWait();
     }
 
     @FXML
     public void handleG1ComparePreviousPeriod(ActionEvent actionEvent) {
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Total Recorded Policy Decisions: " + rateDecisionList.size());
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total Recorded Policy Decisions: " + rateDecisionList.size());
+        alert.showAndWait();
     }
 
     @FXML
     public void handleG1LinkToRecommendation(ActionEvent actionEvent) {
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Linked Decision " + g1DecisionIdField.getText() + " to Policy Recommendation.");
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Linked Decision " + g1DecisionIdField.getText() + " to Policy Recommendation.");
+        alert.showAndWait();
     }
 
     @FXML
     public void handleG1ViewAuditTrail(ActionEvent actionEvent) {
         loadRateDecisions();
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Total Rate Decision Records: " + rateDecisionList.size());
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total Rate Decision Records: " + rateDecisionList.size());
+        alert.showAndWait();
     }
 
     // ==================== U5G2 ====================
     @FXML
     public void handleG2ConfirmMeeting(ActionEvent actionEvent) {
-        u5G2_MPCMeeting mtg = new u5G2_MPCMeeting(
-                g2MeetingIdField.getText(),
-                g2ReportingCycleCombo.getValue(),
-                g2MeetingDatePicker.getValue(),
-                g2AgendaField.getText(),
-                g2ParticipantsField.getText(),
-                g2LinkedDecisionCombo.getValue(),
-                g2NotesField.getText()
-        );
+        /*U5G2 ConfirmMeeting*/
+        /*Error Alert*/
+        if (g2MeetingIdField.getText().isEmpty() || g2ReportingCycleCombo.getValue() == null
+                || g2MeetingDatePicker.getValue() == null || g2AgendaField.getText().isEmpty()
+                || g2ParticipantsField.getText().isEmpty() || g2LinkedDecisionCombo.getValue() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all MPC Meeting fields!");
+            alert.showAndWait();
+            return;
+        }
 
+        /*Adding items to ArrayList and showing it through TableView*/
+        u5G2_PolicyMettngs mtg = new u5G2_PolicyMettngs(
+                g2MeetingIdField.getText(),
+                g2MeetingDatePicker.getValue(),
+                g2ParticipantsField.getText(),
+                g2ReportingCycleCombo.getValue(),
+                g2AgendaField.getText(),
+                g2LinkedDecisionCombo.getValue(),
+                g2NotesField.getText(),
+                "Minutes Attached"
+        );
+        mpcMeetingList.add(mtg);
+        g2DataTableView.getItems().add(mtg);
+
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
         try {
-            f = new File("U5G2_MPCMeeting.bin");
+            f = new File("U5G2_PolicyMettngs.bin");
             if (f.exists()) {
                 fos = new FileOutputStream(f, true);
                 oos = new AppendableObjectOutputStream(fos);
@@ -487,7 +528,7 @@ public class MonetaryPolicyOfficerController {
 
     private void loadMpcMeetings() {
         mpcMeetingList.clear();
-        File f = new File("U5G2_MPCMeeting.bin");
+        File f = new File("U5G2_PolicyMettngs.bin");
         FileInputStream fis = null;
         ObjectInputStream ois = null;
         try {
@@ -495,12 +536,12 @@ public class MonetaryPolicyOfficerController {
                 fis = new FileInputStream(f);
                 ois = new ObjectInputStream(fis);
                 while (true) {
-                    Object mtg = ois.readObject();
+                    u5G2_PolicyMettngs mtg = (u5G2_PolicyMettngs) ois.readObject();
                     mpcMeetingList.add(mtg);
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -519,23 +560,35 @@ public class MonetaryPolicyOfficerController {
 
     @FXML
     public void handleG2AttachMinutes(ActionEvent actionEvent) {
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Minutes attached to Meeting ID: " + g2MeetingIdField.getText());
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Minutes attached to Meeting ID: " + g2MeetingIdField.getText());
+        alert.showAndWait();
     }
 
     @FXML
     public void handleG2ViewAuditTrail(ActionEvent actionEvent) {
         loadMpcMeetings();
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Total MPC Meeting Records: " + mpcMeetingList.size());
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total MPC Meeting Records: " + mpcMeetingList.size());
+        alert.showAndWait();
     }
 
     // ==================== U5G3 ====================
     @FXML
     public void handleG3LinkAnalysis(ActionEvent actionEvent) {
-        u5G3_MoneySupplyStats ms = new u5G3_MoneySupplyStats(
+        /*U5G3 SubmitMoneySupply*/
+        /*Error Alert*/
+        if (g3StatIdField.getText().isEmpty() || g3PeriodCombo.getValue() == null
+                || g3BroadMoneyField.getText().isEmpty() || g3ReserveMoneyField.getText().isEmpty()
+                || g3UnitCombo.getValue() == null || g3SourceRefField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Money Supply fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
+        u5G3_MoneySupply ms = new u5G3_MoneySupply(
                 g3StatIdField.getText(),
                 g3PeriodCombo.getValue(),
                 Double.parseDouble(g3BroadMoneyField.getText()),
@@ -544,12 +597,15 @@ public class MonetaryPolicyOfficerController {
                 g3SourceRefField.getText(),
                 g3AssumptionsField.getText()
         );
+        moneySupplyList.add(ms);
+        g3DataTableView.getItems().add(ms);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
         try {
-            f = new File("U5G3_MoneySupplyStats.bin");
+            f = new File("U5G3_MoneySupply.bin");
             if (f.exists()) {
                 fos = new FileOutputStream(f, true);
                 oos = new AppendableObjectOutputStream(fos);
@@ -572,7 +628,7 @@ public class MonetaryPolicyOfficerController {
 
     private void loadMoneySupplyStats() {
         moneySupplyList.clear();
-        File f = new File("U5G3_MoneySupplyStats.bin");
+        File f = new File("U5G3_MoneySupply.bin");
         FileInputStream fis = null;
         ObjectInputStream ois = null;
         try {
@@ -580,12 +636,12 @@ public class MonetaryPolicyOfficerController {
                 fis = new FileInputStream(f);
                 ois = new ObjectInputStream(fis);
                 while (true) {
-                    Object ms = ois.readObject();
+                    u5G3_MoneySupply ms = (u5G3_MoneySupply) ois.readObject();
                     moneySupplyList.add(ms);
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -600,30 +656,42 @@ public class MonetaryPolicyOfficerController {
     @FXML
     public void handleG3CheckDuplicatePeriod(ActionEvent actionEvent) {
         loadMoneySupplyStats();
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Checked period: " + g3PeriodCombo.getValue() + " (Total records: " + moneySupplyList.size() + ")");
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Checked period: " + g3PeriodCombo.getValue() + " (Total records: " + moneySupplyList.size() + ")");
+        alert.showAndWait();
     }
 
     @FXML
     public void handleG3ComparePrevious(ActionEvent actionEvent) {
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Broad Money: " + g3BroadMoneyField.getText() + ", Reserve Money: " + g3ReserveMoneyField.getText());
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Broad Money: " + g3BroadMoneyField.getText() + ", Reserve Money: " + g3ReserveMoneyField.getText());
+        alert.showAndWait();
     }
 
     @FXML
     public void handleG3ViewAuditTrail(ActionEvent actionEvent) {
         loadMoneySupplyStats();
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Total Money Supply Records: " + moneySupplyList.size());
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total Money Supply Records: " + moneySupplyList.size());
+        alert.showAndWait();
     }
 
     // ==================== U5G4 ====================
     @FXML
     public void handleG4SubmitObservation(ActionEvent actionEvent) {
-        u5G4_InflationObservation inf = new u5G4_InflationObservation(
+        /*U5G4 SubmitObservation*/
+        /*Error Alert*/
+        if (g4IndicatorIdField.getText().isEmpty() || g4IndicatorNameCombo.getValue() == null
+                || g4PeriodCombo.getValue() == null || g4ValueField.getText().isEmpty()
+                || g4UnitField.getText().isEmpty() || g4SourceRefField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Inflation Observation fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
+        u5G4_Inflation inf = new u5G4_Inflation(
                 g4IndicatorIdField.getText(),
                 g4IndicatorNameCombo.getValue(),
                 g4PeriodCombo.getValue(),
@@ -632,12 +700,15 @@ public class MonetaryPolicyOfficerController {
                 g4SourceRefField.getText(),
                 g4AssumptionsField.getText()
         );
+        inflationList.add(inf);
+        g4DataTableView.getItems().add(inf);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
         try {
-            f = new File("U5G4_InflationObservation.bin");
+            f = new File("U5G4_Inflation.bin");
             if (f.exists()) {
                 fos = new FileOutputStream(f, true);
                 oos = new AppendableObjectOutputStream(fos);
@@ -660,7 +731,7 @@ public class MonetaryPolicyOfficerController {
 
     private void loadInflationObservations() {
         inflationList.clear();
-        File f = new File("U5G4_InflationObservation.bin");
+        File f = new File("U5G4_Inflation.bin");
         FileInputStream fis = null;
         ObjectInputStream ois = null;
         try {
@@ -668,12 +739,12 @@ public class MonetaryPolicyOfficerController {
                 fis = new FileInputStream(f);
                 ois = new ObjectInputStream(fis);
                 while (true) {
-                    Object inf = ois.readObject();
+                    u5G4_Inflation inf = (u5G4_Inflation) ois.readObject();
                     inflationList.add(inf);
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -687,24 +758,24 @@ public class MonetaryPolicyOfficerController {
 
     @FXML
     public void handleG4ComparePrevious(ActionEvent actionEvent) {
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Inflation Value (" + g4PeriodCombo.getValue() + "): " + g4ValueField.getText());
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Inflation Value (" + g4PeriodCombo.getValue() + "): " + g4ValueField.getText());
+        alert.showAndWait();
     }
 
     @FXML
     public void handleG4LinkRecommendation(ActionEvent actionEvent) {
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Linked Inflation ID " + g4IndicatorIdField.getText() + " to Recommendation.");
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Linked Inflation ID " + g4IndicatorIdField.getText() + " to Recommendation.");
+        alert.showAndWait();
     }
 
     @FXML
     public void handleG4ViewAuditTrail(ActionEvent actionEvent) {
         loadInflationObservations();
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Total Inflation Observation Records: " + inflationList.size());
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total Inflation Observation Records: " + inflationList.size());
+        alert.showAndWait();
     }
 
     // ==================== U5G5 ====================
@@ -719,7 +790,19 @@ public class MonetaryPolicyOfficerController {
 
     @FXML
     public void handleG5SubmitInstrument(ActionEvent actionEvent) {
-        u5G5_MonetaryInstrument ins = new u5G5_MonetaryInstrument(
+        /*U5G5 SubmitInstrument*/
+        /*Error Alert*/
+        if (g5InstrumentIdField.getText().isEmpty() || g5ReportingCycleCombo.getValue() == null
+                || g5InstrumentNameField.getText().isEmpty() || g5ParametersField.getText().isEmpty()
+                || g5EffectivePeriodField.getText().isEmpty() || g5SourceDocRefField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Monetary Instrument fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
+        u5G5_Instruments ins = new u5G5_Instruments(
                 g5InstrumentIdField.getText(),
                 g5ReportingCycleCombo.getValue(),
                 g5InstrumentNameField.getText(),
@@ -728,12 +811,15 @@ public class MonetaryPolicyOfficerController {
                 g5SourceDocRefField.getText(),
                 "Submitted"
         );
+        instrumentList.add(ins);
+        g5DataTableView.getItems().add(ins);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
         try {
-            f = new File("U5G5_MonetaryInstrument.bin");
+            f = new File("U5G5_Instruments.bin");
             if (f.exists()) {
                 fos = new FileOutputStream(f, true);
                 oos = new AppendableObjectOutputStream(fos);
@@ -756,7 +842,7 @@ public class MonetaryPolicyOfficerController {
 
     private void loadMonetaryInstruments() {
         instrumentList.clear();
-        File f = new File("U5G5_MonetaryInstrument.bin");
+        File f = new File("U5G5_Instruments.bin");
         FileInputStream fis = null;
         ObjectInputStream ois = null;
         try {
@@ -764,12 +850,12 @@ public class MonetaryPolicyOfficerController {
                 fis = new FileInputStream(f);
                 ois = new ObjectInputStream(fis);
                 while (true) {
-                    Object ins = ois.readObject();
+                    u5G5_Instruments ins = (u5G5_Instruments) ois.readObject();
                     instrumentList.add(ins);
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -789,37 +875,50 @@ public class MonetaryPolicyOfficerController {
     @FXML
     public void handleG5ViewAuditTrail(ActionEvent actionEvent) {
         loadMonetaryInstruments();
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Total Monetary Instrument Records: " + instrumentList.size());
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total Monetary Instrument Records: " + instrumentList.size());
+        alert.showAndWait();
     }
 
     // ==================== U5G6 ====================
     @FXML
     public void handleG6RunComparison(ActionEvent actionEvent) {
-        double diff = 0.0;
-        if (g6DifferenceField.getText() != null && !g6DifferenceField.getText().isBlank()) {
-            diff = Double.parseDouble(g6DifferenceField.getText());
-        }
-        String flag = "Normal";
-        if (diff > 2.0 || diff < -2.0) {
-            flag = "Outlier";
+        /*U5G6 RunComparison*/
+        /*Error Alert*/
+        if (g6IndicatorTypeCombo.getValue() == null || g6Period1Combo.getValue() == null
+                || g6Period2Combo.getValue() == null || g6DifferenceField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Comparison fields!");
+            alert.showAndWait();
+            return;
         }
 
-        u5G6_TrendComparison tc = new u5G6_TrendComparison(
+        double diff = Double.parseDouble(g6DifferenceField.getText());
+        String flag = "Within Band";
+        if (diff > 2.0 || diff < -2.0) {
+            flag = "Outlier Detected";
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
+        u5G6_Comparison tc = new u5G6_Comparison(
                 g6IndicatorTypeCombo.getValue(),
                 g6Period1Combo.getValue(),
                 g6Period2Combo.getValue(),
+                0.0,
+                diff,
                 diff,
                 flag,
                 g6AnalystNoteField.getText()
         );
+        trendComparisonList.add(tc);
+        g6DataTableView.getItems().add(tc);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
         try {
-            f = new File("U5G6_TrendComparison.bin");
+            f = new File("U5G6_Comparison.bin");
             if (f.exists()) {
                 fos = new FileOutputStream(f, true);
                 oos = new AppendableObjectOutputStream(fos);
@@ -842,7 +941,7 @@ public class MonetaryPolicyOfficerController {
 
     private void loadTrendComparisons() {
         trendComparisonList.clear();
-        File f = new File("U5G6_TrendComparison.bin");
+        File f = new File("U5G6_Comparison.bin");
         FileInputStream fis = null;
         ObjectInputStream ois = null;
         try {
@@ -850,12 +949,12 @@ public class MonetaryPolicyOfficerController {
                 fis = new FileInputStream(f);
                 ois = new ObjectInputStream(fis);
                 while (true) {
-                    Object tc = ois.readObject();
+                    u5G6_Comparison tc = (u5G6_Comparison) ois.readObject();
                     trendComparisonList.add(tc);
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -874,23 +973,34 @@ public class MonetaryPolicyOfficerController {
 
     @FXML
     public void handleG6LinkToRecommendation(ActionEvent actionEvent) {
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Trend snapshot linked to Policy Recommendation.");
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Trend snapshot linked to Policy Recommendation.");
+        alert.showAndWait();
     }
 
     @FXML
     public void handleG6ViewAuditTrail(ActionEvent actionEvent) {
         loadTrendComparisons();
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Total Trend Comparison Records: " + trendComparisonList.size());
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total Trend Comparison Records: " + trendComparisonList.size());
+        alert.showAndWait();
     }
 
     // ==================== U5G7 ====================
     @FXML
     public void handleG7GenerateDraft(ActionEvent actionEvent) {
-        u5G7_MonetaryAnalysisReport rep = new u5G7_MonetaryAnalysisReport(
+        /*U5G7 GenerateDraft*/
+        /*Error Alert*/
+        if (g7ReportIdField.getText().isEmpty() || g7ReportingPeriodCombo.getValue() == null
+                || g7LinkedDecisionCombo.getValue() == null || g7LinkedMeetingCombo.getValue() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Analysis Report fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
+        u5G7_PolicyAnalysis rep = new u5G7_PolicyAnalysis(
                 g7ReportIdField.getText(),
                 g7ReportingPeriodCombo.getValue(),
                 g7LinkedDecisionCombo.getValue(),
@@ -899,12 +1009,15 @@ public class MonetaryPolicyOfficerController {
                 g7InterpretationField.getText(),
                 "Draft"
         );
+        analysisReportList.add(rep);
+        g7DataTableView.getItems().add(rep);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
         try {
-            f = new File("U5G7_MonetaryAnalysisReport.bin");
+            f = new File("U5G7_PolicyAnalysis.bin");
             if (f.exists()) {
                 fos = new FileOutputStream(f, true);
                 oos = new AppendableObjectOutputStream(fos);
@@ -927,7 +1040,18 @@ public class MonetaryPolicyOfficerController {
 
     @FXML
     public void handleG7FinalizeAndSubmit(ActionEvent actionEvent) {
-        u5G7_MonetaryAnalysisReport rep = new u5G7_MonetaryAnalysisReport(
+        /*U5G7 FinalizeAndSubmit*/
+        /*Error Alert*/
+        if (g7ReportIdField.getText().isEmpty() || g7ReportingPeriodCombo.getValue() == null
+                || g7LinkedDecisionCombo.getValue() == null || g7LinkedMeetingCombo.getValue() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Analysis Report fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
+        u5G7_PolicyAnalysis rep = new u5G7_PolicyAnalysis(
                 g7ReportIdField.getText(),
                 g7ReportingPeriodCombo.getValue(),
                 g7LinkedDecisionCombo.getValue(),
@@ -936,12 +1060,15 @@ public class MonetaryPolicyOfficerController {
                 g7InterpretationField.getText(),
                 "Finalized & Submitted"
         );
+        analysisReportList.add(rep);
+        g7DataTableView.getItems().add(rep);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
         try {
-            f = new File("U5G7_MonetaryAnalysisReport.bin");
+            f = new File("U5G7_PolicyAnalysis.bin");
             if (f.exists()) {
                 fos = new FileOutputStream(f, true);
                 oos = new AppendableObjectOutputStream(fos);
@@ -964,7 +1091,7 @@ public class MonetaryPolicyOfficerController {
 
     private void loadAnalysisReports() {
         analysisReportList.clear();
-        File f = new File("U5G7_MonetaryAnalysisReport.bin");
+        File f = new File("U5G7_PolicyAnalysis.bin");
         FileInputStream fis = null;
         ObjectInputStream ois = null;
         try {
@@ -972,12 +1099,12 @@ public class MonetaryPolicyOfficerController {
                 fis = new FileInputStream(f);
                 ois = new ObjectInputStream(fis);
                 while (true) {
-                    Object rep = ois.readObject();
+                    u5G7_PolicyAnalysis rep = (u5G7_PolicyAnalysis) ois.readObject();
                     analysisReportList.add(rep);
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -991,39 +1118,64 @@ public class MonetaryPolicyOfficerController {
 
     @FXML
     public void handleG7LinkRecommendation(ActionEvent actionEvent) {
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Report " + g7ReportIdField.getText() + " linked to Recommendation.");
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Report " + g7ReportIdField.getText() + " linked to Recommendation.");
+        alert.showAndWait();
     }
 
     @FXML
     public void handleG7ViewAuditTrail(ActionEvent actionEvent) {
         loadAnalysisReports();
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Total Analysis Reports: " + analysisReportList.size());
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total Analysis Reports: " + analysisReportList.size());
+        alert.showAndWait();
     }
 
     // ==================== U5G8 ====================
     @FXML
     public void handleG8SubmitRecommendation(ActionEvent actionEvent) {
-        u5G8_PolicyRecommendation rec = new u5G8_PolicyRecommendation(
+        /*U5G8 SubmitRecommendation*/
+        /*Error Alert*/
+        if (g8RecommendationIdField.getText().isEmpty() || g8AnalysisReportCombo.getValue() == null
+                || g8RecipientCombo.getValue() == null || g8PreparedDatePicker.getValue() == null
+                || g8RecommendationTextField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Policy Recommendation fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
+        if (g8RecommendationIdField.getText().isEmpty() || g8AnalysisReportCombo.getValue() == null
+                || g8RecipientCombo.getValue() == null || g8PreparedDatePicker.getValue() == null
+                || g8RecommendationTextField.getText().isEmpty() || g8ExpectedImpactField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Policy Recommendation fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
+        u5G8_Recommendations rec = new u5G8_Recommendations(
                 g8RecommendationIdField.getText(),
+                g8PreparedDatePicker.getValue(),
                 g8AnalysisReportCombo.getValue(),
                 g8RecipientCombo.getValue(),
-                g8PreparedDatePicker.getValue(),
                 g8RecommendationTextField.getText(),
                 g8ExpectedImpactField.getText(),
                 "Pending ED Review",
                 "Pending DG Review",
                 "Pending Gov Decision"
         );
+        recommendationList.add(rec);
+        g8DataTableView.getItems().add(rec);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
         try {
-            f = new File("U5G8_PolicyRecommendation.bin");
+            f = new File("U5G8_Recommendations.bin");
             if (f.exists()) {
                 fos = new FileOutputStream(f, true);
                 oos = new AppendableObjectOutputStream(fos);
@@ -1046,7 +1198,7 @@ public class MonetaryPolicyOfficerController {
 
     private void loadPolicyRecommendations() {
         recommendationList.clear();
-        File f = new File("U5G8_PolicyRecommendation.bin");
+        File f = new File("U5G8_Recommendations.bin");
         FileInputStream fis = null;
         ObjectInputStream ois = null;
         try {
@@ -1054,12 +1206,12 @@ public class MonetaryPolicyOfficerController {
                 fis = new FileInputStream(f);
                 ois = new ObjectInputStream(fis);
                 while (true) {
-                    Object rec = ois.readObject();
+                    u5G8_Recommendations rec = (u5G8_Recommendations) ois.readObject();
                     recommendationList.add(rec);
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -1074,24 +1226,30 @@ public class MonetaryPolicyOfficerController {
     @FXML
     public void handleG8TrackRoute(ActionEvent actionEvent) {
         loadPolicyRecommendations();
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Routing Status: Submitted to " + g8RecipientCombo.getValue());
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Routing Status: Submitted to " + g8RecipientCombo.getValue());
+        alert.showAndWait();
     }
 
     @FXML
     public void handleG8ViewAuditTrail(ActionEvent actionEvent) {
         loadPolicyRecommendations();
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Total Policy Recommendations: " + recommendationList.size());
-        a.showAndWait();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total Policy Recommendations: " + recommendationList.size());
+        alert.showAndWait();
     }
 
     // ==================== Sign Out ====================
     @FXML
     public void handleSignOutButton(ActionEvent actionEvent) {
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setContentText("Signed out successfully.");
-        a.showAndWait();
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("LoginView.fxml"));
+            Scene scene = new Scene(fxmlLoader.load());
+            Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

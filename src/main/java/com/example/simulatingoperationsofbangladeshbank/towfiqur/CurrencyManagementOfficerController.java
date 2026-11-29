@@ -257,6 +257,15 @@ public class CurrencyManagementOfficerController {
             g8ColTransfers.setCellValueFactory(new PropertyValueFactory<>("netTransfersQty"));
             g8ColClosingBal.setCellValueFactory(new PropertyValueFactory<>("closingBalance"));
 
+        loadCurrencyIssues();
+        loadInventories();
+        loadWithdrawals();
+        loadDamagedNotes();
+        loadDestructions();
+        loadStockMonitors();
+        loadTransfers();
+        loadCirculationReports();
+
 
 
     }
@@ -273,7 +282,19 @@ public class CurrencyManagementOfficerController {
     // ==================== U6G1: CURRENCY ISSUE ====================
     @FXML
     public void handleG1ConfirmIssue(ActionEvent actionEvent) {
-        /*U6G1 ConfirmIssue -> U6G1_CurrencyIssue.bin*/
+        /*U6G1 ConfirmIssue*/
+        /*Error Alert*/
+        if (g1IssueIdField.getText().isEmpty() || g1AuthInstructionCombo.getValue() == null
+                || g1DenominationCombo.getValue() == null || g1SeriesField.getText().isEmpty()
+                || g1QuantityField.getText().isEmpty() || g1IssueDatePicker.getValue() == null
+                || g1ReceivingFacilityCombo.getValue() == null || g1HandoverRefField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Currency Issue fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
         u6G1_CurrencyIssue ci = new u6G1_CurrencyIssue(
                 g1IssueIdField.getText(),
                 g1AuthInstructionCombo.getValue(),
@@ -285,7 +306,10 @@ public class CurrencyManagementOfficerController {
                 g1HandoverRefField.getText(),
                 "Issued"
         );
+        issueList.add(ci);
+        g1DataTableView.getItems().add(ci);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
@@ -326,7 +350,7 @@ public class CurrencyManagementOfficerController {
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -341,7 +365,9 @@ public class CurrencyManagementOfficerController {
     @FXML
     public void handleG1PreviewLedger(ActionEvent actionEvent) {
         loadCurrencyIssues();
-        showAlert(Alert.AlertType.INFORMATION, "Ledger Preview", "Loaded " + issueList.size() + " currency issue records.");
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Loaded " + issueList.size() + " currency issue records.");
+        alert.showAndWait();
     }
 
     @FXML
@@ -350,22 +376,38 @@ public class CurrencyManagementOfficerController {
         if (selected != null) {
             selected.setLedgerStatus("Reconciled");
             g1DataTableView.refresh();
-            showAlert(Alert.AlertType.INFORMATION, "Reconciled", "Issue ID " + selected.getIssueId() + " reconciled.");
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setContentText("Issue ID " + selected.getIssueId() + " reconciled.");
+            alert.showAndWait();
         }
     }
 
     @FXML
     public void handleG1ViewAuditTrail(ActionEvent actionEvent) {
         loadCurrencyIssues();
-        showAlert(Alert.AlertType.INFORMATION, "U6G1 Audit Trail", "Total Issue Entries in U6G1_CurrencyIssue.bin: " + issueList.size());
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total Issue Entries in U6G1_CurrencyIssue.bin: " + issueList.size());
+        alert.showAndWait();
     }
 
     // ==================== U6G2: VAULT INVENTORY ====================
     @FXML
     public void handleG2SubmitAdjustment(ActionEvent actionEvent) {
-        /*U6G2 SubmitAdjustment -> U6G2_Inventory.bin*/
+        /*U6G2 SubmitAdjustment*/
+        /*Error Alert*/
+        if (g2FacilityFilterCombo.getValue() == null || g2DenominationFilterCombo.getValue() == null
+                || g2AdjustQtyField.getText().isEmpty() || g2PhysicalCountField.getText().isEmpty()
+                || g2AdjustReasonField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Vault Inventory fields!");
+            alert.showAndWait();
+            return;
+        }
+
         long adjustQty = Long.parseLong(g2AdjustQtyField.getText());
         long physicalCount = Long.parseLong(g2PhysicalCountField.getText());
+
+        /*Adding items to ArrayList and showing it through TableView*/
         u6G2_Inventory inv = new u6G2_Inventory(
                 g2FacilityFilterCombo.getValue(),
                 g2DenominationFilterCombo.getValue(),
@@ -375,7 +417,10 @@ public class CurrencyManagementOfficerController {
                 0L,
                 physicalCount + adjustQty
         );
+        inventoryList.add(inv);
+        g2DataTableView.getItems().add(inv);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
@@ -416,7 +461,7 @@ public class CurrencyManagementOfficerController {
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -432,7 +477,9 @@ public class CurrencyManagementOfficerController {
     public void handleG2CalculateBalances(ActionEvent actionEvent) {
         loadInventories();
         g2DataTableView.refresh();
-        showAlert(Alert.AlertType.INFORMATION, "Balances Calculated", "Updated inventory balances for " + inventoryList.size() + " records.");
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Updated inventory balances for " + inventoryList.size() + " records.");
+        alert.showAndWait();
     }
 
     @FXML
@@ -440,20 +487,36 @@ public class CurrencyManagementOfficerController {
         u6G2_Inventory selected = g2DataTableView.getSelectionModel().getSelectedItem();
         if (selected != null) {
             g2DataTableView.refresh();
-            showAlert(Alert.AlertType.INFORMATION, "Count Reconciled", "Physical count verified for Facility: " + selected.getFacilityId());
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setContentText("Physical count verified for Facility: " + selected.getFacilityId());
+            alert.showAndWait();
         }
     }
 
     @FXML
     public void handleG2ViewAuditTrail(ActionEvent actionEvent) {
         loadInventories();
-        showAlert(Alert.AlertType.INFORMATION, "U6G2 Audit Trail", "Total Inventory Records in U6G2_Inventory.bin: " + inventoryList.size());
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total Inventory Records in U6G2_Inventory.bin: " + inventoryList.size());
+        alert.showAndWait();
     }
 
     // ==================== U6G3: CURRENCY WITHDRAWAL ====================
     @FXML
     public void handleG3ConfirmWithdrawal(ActionEvent actionEvent) {
-        /*U6G3 ConfirmWithdrawal -> U6G3_Withdrawal.bin*/
+        /*U6G3 ConfirmWithdrawal*/
+        /*Error Alert*/
+        if (g3WithdrawalIdField.getText().isEmpty() || g3FacilityCombo.getValue() == null
+                || g3DenominationCombo.getValue() == null || g3SeriesField.getText().isEmpty()
+                || g3QuantityField.getText().isEmpty() || g3WithdrawalDatePicker.getValue() == null
+                || g3ReasonField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Currency Withdrawal fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
         u6G3_Withdrawal wd = new u6G3_Withdrawal(
                 g3WithdrawalIdField.getText(),
                 g3FacilityCombo.getValue(),
@@ -464,7 +527,10 @@ public class CurrencyManagementOfficerController {
                 g3ReasonField.getText(),
                 "Withdrawn"
         );
+        withdrawalList.add(wd);
+        g3DataTableView.getItems().add(wd);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
@@ -505,7 +571,7 @@ public class CurrencyManagementOfficerController {
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -519,8 +585,9 @@ public class CurrencyManagementOfficerController {
 
     @FXML
     public void handleG3PreviewDeduction(ActionEvent actionEvent) {
-        showAlert(Alert.AlertType.INFORMATION, "Deduction Preview",
-                "Withdrawal ID: " + g3WithdrawalIdField.getText() + " | Qty: " + g3QuantityField.getText());
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Withdrawal ID: " + g3WithdrawalIdField.getText() + " | Qty: " + g3QuantityField.getText());
+        alert.showAndWait();
     }
 
     @FXML
@@ -535,13 +602,26 @@ public class CurrencyManagementOfficerController {
     @FXML
     public void handleG3ViewAuditTrail(ActionEvent actionEvent) {
         loadWithdrawals();
-        showAlert(Alert.AlertType.INFORMATION, "U6G3 Audit Trail", "Total Withdrawal Records in U6G3_Withdrawal.bin: " + withdrawalList.size());
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total Withdrawal Records in U6G3_Withdrawal.bin: " + withdrawalList.size());
+        alert.showAndWait();
     }
 
     // ==================== U6G4: DAMAGED NOTES ====================
     @FXML
     public void handleG4RegisterDamagedNotes(ActionEvent actionEvent) {
-        /*U6G4 RegisterDamagedNotes -> U6G4_DamagedNotes.bin*/
+        /*U6G4 RegisterDamagedNotes*/
+        /*Error Alert*/
+        if (g4SubmissionIdField.getText().isEmpty() || g4BranchIdField.getText().isEmpty()
+                || g4DenominationCombo.getValue() == null || g4QuantityField.getText().isEmpty()
+                || g4CustodyRefField.getText().isEmpty() || g4StatusCombo.getValue() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Damaged Notes fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
         u6G4_DamagedNotes dn = new u6G4_DamagedNotes(
                 g4SubmissionIdField.getText(),
                 g4BranchIdField.getText(),
@@ -551,7 +631,10 @@ public class CurrencyManagementOfficerController {
                 g4AssessmentNoteField.getText(),
                 g4StatusCombo.getValue()
         );
+        damagedList.add(dn);
+        g4DataTableView.getItems().add(dn);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
@@ -592,7 +675,7 @@ public class CurrencyManagementOfficerController {
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -608,27 +691,47 @@ public class CurrencyManagementOfficerController {
     public void handleG4CheckDuplicate(ActionEvent actionEvent) {
         loadDamagedNotes();
         String targetId = g4SubmissionIdField.getText();
-        boolean duplicate = damagedList.stream().anyMatch(d -> d.getSubmissionId().equalsIgnoreCase(targetId));
-        showAlert(Alert.AlertType.INFORMATION, "Duplicate Check",
-                duplicate ? "Duplicate Submission ID found: " + targetId : "No duplicate found for: " + targetId);
+        boolean duplicate = false;
+        for (u6G4_DamagedNotes d : damagedList) {
+            if (d.getSubmissionId().equalsIgnoreCase(targetId)) {
+                duplicate = true;
+                break;
+            }
+        }
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText(duplicate ? "Duplicate Submission ID found: " + targetId : "No duplicate found for: " + targetId);
+        alert.showAndWait();
     }
 
     @FXML
     public void handleG4ViewAuditTrail(ActionEvent actionEvent) {
         loadDamagedNotes();
-        showAlert(Alert.AlertType.INFORMATION, "U6G4 Audit Trail", "Total Damaged Note Records in U6G4_DamagedNotes.bin: " + damagedList.size());
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total Damaged Note Records in U6G4_DamagedNotes.bin: " + damagedList.size());
+        alert.showAndWait();
     }
 
     // ==================== U6G5: AUTHORIZED DESTRUCTION ====================
     @FXML
     public void handleG5ConfirmDestruction(ActionEvent actionEvent) {
-        /*U6G5 ConfirmDestruction -> U6G5_Destruction.bin*/
+        /*U6G5 ConfirmDestruction*/
+        /*Error Alert*/
+        if (g5RecordIdField.getText().isEmpty() || g5BatchIdField.getText().isEmpty()
+                || g5DestroyedQtyField.getText().isEmpty() || g5DestructionDatePicker.getValue() == null
+                || g5DestructionCertRefField.getText().isEmpty() || g5StatusCombo.getValue() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Authorized Destruction fields!");
+            alert.showAndWait();
+            return;
+        }
+
         int denom = 1000;
         if (g4DenominationCombo.getValue() != null) {
             denom = g4DenominationCombo.getValue();
         }
         long destroyedQty = Long.parseLong(g5DestroyedQtyField.getText());
 
+        /*Adding items to ArrayList and showing it through TableView*/
         u6G5_Destruction des = new u6G5_Destruction(
                 g5RecordIdField.getText(),
                 g5BatchIdField.getText(),
@@ -639,7 +742,10 @@ public class CurrencyManagementOfficerController {
                 g5DestructionCertRefField.getText(),
                 g5StatusCombo.getValue()
         );
+        destructionList.add(des);
+        g5DataTableView.getItems().add(des);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
@@ -680,7 +786,7 @@ public class CurrencyManagementOfficerController {
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -695,7 +801,9 @@ public class CurrencyManagementOfficerController {
     @FXML
     public void handleG5PreviewLedger(ActionEvent actionEvent) {
         loadDestructions();
-        showAlert(Alert.AlertType.INFORMATION, "Destruction Ledger", "Loaded " + destructionList.size() + " destruction records.");
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Loaded " + destructionList.size() + " destruction records.");
+        alert.showAndWait();
     }
 
     @FXML
@@ -710,19 +818,31 @@ public class CurrencyManagementOfficerController {
     @FXML
     public void handleG5ViewAuditTrail(ActionEvent actionEvent) {
         loadDestructions();
-        showAlert(Alert.AlertType.INFORMATION, "U6G5 Audit Trail", "Total Destruction Records in U6G5_Destruction.bin: " + destructionList.size());
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total Destruction Records in U6G5_Destruction.bin: " + destructionList.size());
+        alert.showAndWait();
     }
 
     // ==================== U6G6: FACILITY CASH STOCK MONITOR ====================
     @FXML
     public void handleG6SubmitReplenishmentRequest(ActionEvent actionEvent) {
-        /*U6G6 SubmitReplenishmentRequest -> U6G6_StockMonitor.bin*/
+        /*U6G6 SubmitReplenishmentRequest*/
+        /*Error Alert*/
+        if (g6FacilitySelectCombo.getValue() == null || g6DenominationFilterCombo.getValue() == null
+                || g6ReplenishmentQtyField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Stock Monitor fields!");
+            alert.showAndWait();
+            return;
+        }
+
         long qty = Long.parseLong(g6ReplenishmentQtyField.getText());
         String alertStatus = "NORMAL";
         if (qty < 50000L) {
             alertStatus = "LOW STOCK";
         }
 
+        /*Adding items to ArrayList and showing it through TableView*/
         u6G6_StockMonitor sm = new u6G6_StockMonitor(
                 "FAC-01",
                 g6FacilitySelectCombo.getValue(),
@@ -733,7 +853,10 @@ public class CurrencyManagementOfficerController {
                 qty,
                 g6AlertNoteField.getText()
         );
+        stockMonitorList.add(sm);
+        g6DataTableView.getItems().add(sm);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
@@ -774,7 +897,7 @@ public class CurrencyManagementOfficerController {
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -789,34 +912,56 @@ public class CurrencyManagementOfficerController {
     @FXML
     public void handleG6CheckThresholds(ActionEvent actionEvent) {
         loadStockMonitors();
-        long lowCount = stockMonitorList.stream().filter(s -> "LOW STOCK".equalsIgnoreCase(s.getLowStockAlert())).count();
-        showAlert(Alert.AlertType.WARNING, "Threshold Check", "Low stock alerts active: " + lowCount);
+        long lowCount = 0;
+        for (u6G6_StockMonitor s : stockMonitorList) {
+            if ("LOW STOCK".equalsIgnoreCase(s.getLowStockAlert())) {
+                lowCount++;
+            }
+        }
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setContentText("Low stock alerts active: " + lowCount);
+        alert.showAndWait();
     }
 
     @FXML
     public void handleG6TrackAlertStatus(ActionEvent actionEvent) {
         u6G6_StockMonitor selected = g6DataTableView.getSelectionModel().getSelectedItem();
         if (selected != null) {
-            showAlert(Alert.AlertType.INFORMATION, "Alert Status",
-                    selected.getName() + " -> Status: " + selected.getLowStockAlert());
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setContentText(selected.getName() + " -> Status: " + selected.getLowStockAlert());
+            alert.showAndWait();
         }
     }
 
     @FXML
     public void handleG6ViewAuditTrail(ActionEvent actionEvent) {
         loadStockMonitors();
-        showAlert(Alert.AlertType.INFORMATION, "U6G6 Audit Trail", "Total Stock Monitor Records in U6G6_StockMonitor.bin: " + stockMonitorList.size());
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total Stock Monitor Records in U6G6_StockMonitor.bin: " + stockMonitorList.size());
+        alert.showAndWait();
     }
 
     // ==================== U6G7: INTER-FACILITY TRANSFERS ====================
     @FXML
     public void handleG7ConfirmDispatch(ActionEvent actionEvent) {
-        /*U6G7 ConfirmDispatch -> U6G7_Transfers.bin*/
+        /*U6G7 ConfirmDispatch*/
+        /*Error Alert*/
+        if (g7TransferIdField.getText().isEmpty() || g7TransferDateField.getText().isEmpty()
+                || g7SendingFacilityCombo.getValue() == null || g7ReceivingFacilityCombo.getValue() == null
+                || g7DenominationCombo.getValue() == null || g7QuantityField.getText().isEmpty()
+                || g7StatusCombo.getValue() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Inter-Facility Transfer fields!");
+            alert.showAndWait();
+            return;
+        }
+
         long receivedQty = 0L;
         if (g7ReceivedQtyField.getText() != null && !g7ReceivedQtyField.getText().isBlank()) {
             receivedQty = Long.parseLong(g7ReceivedQtyField.getText());
         }
 
+        /*Adding items to ArrayList and showing it through TableView*/
         u6G7_Transfers tr = new u6G7_Transfers(
                 g7TransferIdField.getText(),
                 g7TransferDateField.getText(),
@@ -827,7 +972,10 @@ public class CurrencyManagementOfficerController {
                 receivedQty,
                 g7StatusCombo.getValue()
         );
+        transferList.add(tr);
+        g7DataTableView.getItems().add(tr);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
@@ -868,7 +1016,7 @@ public class CurrencyManagementOfficerController {
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -892,13 +1040,24 @@ public class CurrencyManagementOfficerController {
     @FXML
     public void handleG7ViewAuditTrail(ActionEvent actionEvent) {
         loadTransfers();
-        showAlert(Alert.AlertType.INFORMATION, "U6G7 Audit Trail", "Total Transfer Records in U6G7_Transfers.bin: " + transferList.size());
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total Transfer Records in U6G7_Transfers.bin: " + transferList.size());
+        alert.showAndWait();
     }
 
     // ==================== U6G8: CURRENCY CIRCULATION REPORT ====================
     @FXML
     public void handleG8GenerateReport(ActionEvent actionEvent) {
-        /*U6G8 GenerateReport -> U6G8_CirculationReport.bin*/
+        /*U6G8 GenerateReport*/
+        /*Error Alert*/
+        if (g8ReportIdField.getText().isEmpty() || g8PeriodCombo.getValue() == null
+                || g8FacilityFilterCombo.getValue() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Circulation Report fields!");
+            alert.showAndWait();
+            return;
+        }
+
         long totalIssued = 0;
         for (u6G1_CurrencyIssue c : issueList) {
             totalIssued = totalIssued + c.getQuantity();
@@ -926,6 +1085,7 @@ public class CurrencyManagementOfficerController {
 
         long closing = totalIssued - totalWithdrawn - totalDestroyed + totalTransfers;
 
+        /*Adding items to ArrayList and showing it through TableView*/
         u6G8_CirculationReport rep = new u6G8_CirculationReport(
                 g8ReportIdField.getText(),
                 g8PeriodCombo.getValue(),
@@ -938,7 +1098,10 @@ public class CurrencyManagementOfficerController {
                 totalTransfers,
                 closing
         );
+        circulationReportList.add(rep);
+        g8DataTableView.getItems().add(rep);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
@@ -979,7 +1142,7 @@ public class CurrencyManagementOfficerController {
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -995,19 +1158,24 @@ public class CurrencyManagementOfficerController {
     public void handleG8ReconcileTotals(ActionEvent actionEvent) {
         loadCirculationReports();
         g8DataTableView.refresh();
-        showAlert(Alert.AlertType.INFORMATION, "Totals Reconciled", "Reconciled " + circulationReportList.size() + " circulation reports.");
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Reconciled " + circulationReportList.size() + " circulation reports.");
+        alert.showAndWait();
     }
 
     @FXML
     public void handleG8SubmitToED(ActionEvent actionEvent) {
-        showAlert(Alert.AlertType.INFORMATION, "Submitted to ED",
-                "Report ID: " + g8ReportIdField.getText() + " submitted to Executive Director.");
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Report ID: " + g8ReportIdField.getText() + " submitted to Executive Director.");
+        alert.showAndWait();
     }
 
     @FXML
     public void handleG8ViewAuditTrail(ActionEvent actionEvent) {
         loadCirculationReports();
-        showAlert(Alert.AlertType.INFORMATION, "U6G8 Audit Trail", "Total Circulation Reports in U6G8_CirculationReport.bin: " + circulationReportList.size());
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("Total Circulation Reports in U6G8_CirculationReport.bin: " + circulationReportList.size());
+        alert.showAndWait();
     }
 
     // ==================== SIGN OUT ====================
