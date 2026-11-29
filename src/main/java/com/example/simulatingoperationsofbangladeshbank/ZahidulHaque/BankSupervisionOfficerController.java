@@ -280,6 +280,28 @@ public class BankSupervisionOfficerController {
     @javafx.fxml.FXML
     public void handleG2ScheduleInspectionButton(ActionEvent actionEvent) {
         /*U4G2 ScheduleInspectionButton*/
+        for (U4G1_CommercialBank existing : bankList) {
+            if (existing.getBankId().equals(g1BankIdTextField.getText())) {
+                return;
+            }
+        }
+
+        /*Error Alert*/
+        /*Alert alert = new Alert(Alert.AlertType.ERROR);
+          alert.setContentText("Please fill in all Bank Registration fields!");
+          alert.showAndWait();
+          return;*/
+        if (g2ScheduleIdTextField.getText().isEmpty() || g2BankIdComboBox.getValue() == null
+                || g2InspectionDateDP.getValue() == null
+                || g2TeamTextField.getText().isEmpty()
+                || g2StatusComboBox.getValue() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Inspection Schedule Fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
         /*String scheduleId, String bankId, LocalDate inspectionDate, String team, String status*/
         U4G2_InspectionSchedule s = new U4G2_InspectionSchedule(
                 g2ScheduleIdTextField.getText(),
@@ -288,7 +310,10 @@ public class BankSupervisionOfficerController {
                 g2TeamTextField.getText(),
                 g2StatusComboBox.getValue()
         );
+        scheduleList.add(s);
+        g2ScheduleTableView.getItems().add(s);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
@@ -329,7 +354,7 @@ public class BankSupervisionOfficerController {
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -345,6 +370,20 @@ public class BankSupervisionOfficerController {
     @javafx.fxml.FXML
     public void handleG1RegisterBankButton(ActionEvent actionEvent) {
         /*U4G1 RegisterBankButton*/
+        /*Error ALert*/
+        /*Alert alert = new Alert(Alert.AlertType.ERROR);
+          alert.setContentText("Please fill in all Bank Registration fields!");
+          alert.showAndWait();
+          return;*/
+        if ((g1BankIdTextField.getText().isEmpty() || g1BankNameTextField.getText().isEmpty()
+                || g1RegNoTextField.getText().isEmpty() || g1RegStatusComboBox.getValue() == null)) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Bank Registration fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
         /*String bankId, String name, String registrationNo, String registrationStatus*/
         U4G1_CommercialBank cb = new U4G1_CommercialBank(
                 g1BankIdTextField.getText(),
@@ -352,7 +391,10 @@ public class BankSupervisionOfficerController {
                 g1RegNoTextField.getText(),
                 g1RegStatusComboBox.getValue()
         );
+        bankList.add(cb);
+        g1BankTableView.getItems().add(cb);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
@@ -418,6 +460,21 @@ public class BankSupervisionOfficerController {
     @javafx.fxml.FXML
     public void handleG5RecordViolationButton(ActionEvent actionEvent) {
         /*U4G5 RecordViolationButton*/
+        /*Error Alert*/
+        /*Alert alert = new Alert(Alert.AlertType.ERROR);
+          alert.setContentText("Please fill in all Bank Registration fields!");
+          alert.showAndWait();
+          return;*/
+        if (g5ViolationIdTextField.getText().isEmpty()
+                || g5SeverityComboBox.getValue() == null
+                || g5EvidenceTextField.getText().isEmpty()
+                || g5StatusComboBox.getValue() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Banking Violation fields!");
+            alert.showAndWait();
+            return;
+        }
+        /*Adding items to ArrayList and showing it through TableView*/
         /*String violationId, String severity, String evidenceRef, String status*/
         U4G5_BankingViolation v = new U4G5_BankingViolation(
                 g5ViolationIdTextField.getText(),
@@ -425,6 +482,9 @@ public class BankSupervisionOfficerController {
                 g5EvidenceTextField.getText(),
                 g5StatusComboBox.getValue()
         );
+        violationList.add(v);
+        g5ViolationTableView.getItems().add(v);
+
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
@@ -480,6 +540,22 @@ public class BankSupervisionOfficerController {
     @javafx.fxml.FXML
     public void handleG6CorrectiveActionButton(ActionEvent actionEvent) {
         /*U4G6 CorrectiveActionButton*/
+        /*Error Alert*/
+        /*Alert alert = new Alert(Alert.AlertType.ERROR);
+          alert.setContentText("Please fill in all Bank Registration fields!");
+          alert.showAndWait();
+          return;*/
+        if (g6ActionIdTextField.getText().isEmpty() || g6ReqActionTextField.getText().isEmpty()
+                || g6DueDateDP.getValue() == null
+                || g6StatusComboBox.getValue() == null
+                || g6EvidenceTextField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Corrective Action fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
         /*String actionId, String requiredAction, LocalDate dueDate,
          String status, String evidenceRef*/
 
@@ -490,6 +566,8 @@ public class BankSupervisionOfficerController {
                 g6StatusComboBox.getValue(),
                 g6EvidenceTextField.getText()
         );
+        actionList.add(a);
+        g6ActionTableView.getItems().add(a);
 
         File f = null;
         FileOutputStream fos = null;
@@ -551,12 +629,28 @@ public class BankSupervisionOfficerController {
     @javafx.fxml.FXML
     public void handleG7UpdateSupervisionRecordButton(ActionEvent actionEvent) {
         /*U4G7 UpdateSupervisionRecordButton*/
+        /*Error Alert*/
+        /*Alert alert = new Alert(Alert.AlertType.ERROR);
+          alert.setContentText("Please fill in all Bank Registration fields!");
+          alert.showAndWait();
+          return;*/
+        if (g7RecordIdTextField.getText().isEmpty() || g7BankIdComboBox.getValue() == null
+                || g7HistoryTextArea.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Supervision Record fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
         /*String recordId, String bankId, String history*/
         U4G7_SupervisionRecord r = new U4G7_SupervisionRecord(
                 g7RecordIdTextField.getText(),
                 g7BankIdComboBox.getValue(),
                 g7HistoryTextArea.getText()
         );
+        recordList.add(r);
+        g7SupervisionTableView.getItems().add(r);
 
         File f = null;
         FileOutputStream fos = null;
@@ -614,6 +708,21 @@ public class BankSupervisionOfficerController {
     @javafx.fxml.FXML
     public void handleG8GenerateSupervisionReportButton(ActionEvent actionEvent) {
         /*U4G8 GenerateSupervisionReportButton*/
+        /*Error Alert*/
+        /*Alert alert = new Alert(Alert.AlertType.ERROR);
+          alert.setContentText("Please fill in all Bank Registration fields!");
+          alert.showAndWait();
+          return;*/
+        if (g8ReportIdTextField.getText().isEmpty() || g8BankIdComboBox.getValue() == null
+                || g8PeriodComboBox.getValue() == null
+                || g8StatusComboBox.getValue() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Supervision Report fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
         /*String reportId, String bankId, String period, String status*/
         U4G8_SupervisionReport r = new U4G8_SupervisionReport(
                 g8ReportIdTextField.getText(),
@@ -621,6 +730,8 @@ public class BankSupervisionOfficerController {
                 g8PeriodComboBox.getValue(),
                 g8StatusComboBox.getValue()
         );
+        reportList.add(r);
+        g8ReportTableView.getItems().add(r);
 
         File f = null;
         FileOutputStream fos = null;
@@ -678,6 +789,21 @@ public class BankSupervisionOfficerController {
     @javafx.fxml.FXML
     public void handleG3AddInspectionFindingButton(ActionEvent actionEvent) {
         /*U4G3 AddInspectionFindingButton*/
+        /*Error Alert*/
+        /*Alert alert = new Alert(Alert.AlertType.ERROR);
+          alert.setContentText("Please fill in all Bank Registration fields!");
+          alert.showAndWait();
+          return;*/
+        if (g3FindingIdTextField.getText().isEmpty() || g3AreaTextField.getText().isEmpty()
+                || g3CategoryComboBox.getValue() == null
+                || g3SeverityComboBox.getValue() == null
+                || g3StatusComboBox.getValue() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all inspection finding fields!");
+            alert.showAndWait();
+            return;
+        }
+        /*Adding items to ArrayList and showing it through TableView*/
         /*String findingId, String area, String category, String severity, String status*/
         U4G3_InspectionFinding finding = new U4G3_InspectionFinding(
                 g3FindingIdTextField.getText(),
@@ -686,7 +812,10 @@ public class BankSupervisionOfficerController {
                 g3SeverityComboBox.getValue(),
                 g3StatusComboBox.getValue()
         );
+        findingList.add(finding);
+        g3FindingTableView.getItems().add(finding);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
@@ -743,6 +872,21 @@ public class BankSupervisionOfficerController {
     @javafx.fxml.FXML
     public void handleG4ComplianceRecordButton(ActionEvent actionEvent) {
         /*U4G4_ComplianceRecordButton*/
+        /*Error Alert*/
+        /*Alert alert = new Alert(Alert.AlertType.ERROR);
+          alert.setContentText("Please fill in all Bank Registration fields!");
+          alert.showAndWait();
+          return;*/
+        if (g4ComplianceIdTextField.getText().isEmpty() || g4PeriodComboBox.getValue() == null
+                || g4StatusComboBox.getValue() == null
+                || g4NoteTextField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Compliance Record fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
         /*String complianceId, String period, String status, String monitoringNote*/
         U4G4_ComplianceRecord cr = new U4G4_ComplianceRecord(
                 g4ComplianceIdTextField.getText(),
@@ -750,6 +894,10 @@ public class BankSupervisionOfficerController {
                 g4StatusComboBox.getValue(),
                 g4NoteTextField.getText()
         );
+        complianceList.add(cr);
+        g4ComplianceTableView.getItems().add(cr);
+
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
