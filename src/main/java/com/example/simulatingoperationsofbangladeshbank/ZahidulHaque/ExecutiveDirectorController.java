@@ -181,6 +181,17 @@ public class ExecutiveDirectorController {
     private AnchorPane u3AnchorPane;
     @javafx.fxml.FXML
     private AnchorPane g6AnchorPane;
+    @javafx.fxml.FXML
+    private ComboBox<String> g5StatusComboBox;
+    @javafx.fxml.FXML
+    private TextField g5TaskIdTextField;
+    @javafx.fxml.FXML
+    private TextField g5TitleTextField;
+    @javafx.fxml.FXML
+    private TextField g5AssignedToTextField;
+    @javafx.fxml.FXML
+    private DatePicker g5DueDateDP;
+
 
     /*ArrayLists for loading objects from .bin files for U3G1 to U3G8*/
     private ArrayList<U3G1_Department> deptList = new ArrayList<>();
@@ -192,7 +203,6 @@ public class ExecutiveDirectorController {
     private ArrayList<U3G7_DepartmentProgressReport> reportList = new ArrayList<>();
     private ArrayList<U3G8_ForwardingRecord> forwardList = new ArrayList<>();
 
-
     @javafx.fxml.FXML
     public void initialize() {
 
@@ -202,6 +212,7 @@ public class ExecutiveDirectorController {
         g2StatusComboBox.getItems().addAll("Pending", "Completed", "On Progress");
         g3StatusComboBox.getItems().addAll("Approved", "Needs Revision", "Rejected");
         g4StatusComboBox.getItems().addAll("Approved", "Rejected");
+        g5StatusComboBox.getItems().addAll("All", "Pending", "Completed");
         g5FilterStatusComboBox.getItems().addAll("All", "Pending", "Completed");
         g6PeriodComboBox.getItems().addAll("Q1-2026", "Q2-2026", "Q3-2026", "Q4-2026");
         g7PeriodComboBox.getItems().addAll("Q1-2026", "Q2-2026", "Q3-2026", "Q4-2026");
@@ -280,6 +291,22 @@ public class ExecutiveDirectorController {
     @javafx.fxml.FXML
     public void handleG2ValidateAndAssignTaskButton(ActionEvent actionEvent) {
         /*U3G2 AssignTaskButton*/
+        /*Error Alert*/
+        if (g2TaskIdTextField.getText().isEmpty() || g2TitleTextField.getText().isEmpty()
+                || g2PriorityComboBox.getValue() == null || g2AssignedToTextField.getText().isEmpty()
+                || g2DueDateDP.getValue() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Task fields!");
+            alert.showAndWait();
+            return;
+
+            /*Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Task fields!");
+            alert.showAndWait();
+            return;*/
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
         /*String taskId, String title, String priority, String assignedTo,
                 LocalDate dueDate, String status*/
         U3G2_Task t = new U3G2_Task(
@@ -290,7 +317,11 @@ public class ExecutiveDirectorController {
                 g2DueDateDP.getValue(),
                 g2StatusComboBox.getValue()
         );
+        taskList.add(t);
+        g2TaskTableView.getItems().add(t);
 
+
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
@@ -346,8 +377,22 @@ public class ExecutiveDirectorController {
     @javafx.fxml.FXML
     public void handleG8ForwardButton(ActionEvent actionEvent) {
         /*U3G8 ForwardButton*/
-        /*String forwardId, String matterId, String note, String sentAt*/
+        /*Error Alert*/
+        if (g8ForwardIdTextField.getText().isEmpty() || g8MatterIdTextField.getText().isEmpty()
+                || g8NoteTextArea.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all forwarding fields!");
+            alert.showAndWait();
+            return;
+        }
 
+        /*Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all performance record files!");
+            alert.showAndWait();
+            return;*/
+
+        /*Adding items to ArrayList and showing it through TableView*/
+        /*String forwardId, String matterId, String note, String sentAt*/
         U3G8_ForwardingRecord fr = new U3G8_ForwardingRecord(
                 g8ForwardIdTextField.getText(),
                 g8MatterIdTextField.getText(),
@@ -356,6 +401,7 @@ public class ExecutiveDirectorController {
                 g8StatusComboBox.getValue()
         );
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
@@ -396,7 +442,7 @@ public class ExecutiveDirectorController {
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -411,13 +457,30 @@ public class ExecutiveDirectorController {
     @javafx.fxml.FXML
     public void handleG4ApproveButton(ActionEvent actionEvent) {
         /*U3G4 ApproveButton*/
+        /*Error Alert*/
+        if (g4RequestIdTextField.getText().isEmpty() || g4RequesterIdTextField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please enter Request ID and Requester ID!");
+            alert.showAndWait();
+            return;
+
+            /*Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please enter Request ID and Requester ID!");
+            alert.showAndWait();
+            return;*/
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
         /*String requestId, String requesterId, String status*/
         U3G4_RoutineRequest rr = new U3G4_RoutineRequest(
                 g4RequestIdTextField.getText(),
                 g4RequesterIdTextField.getText(),
                 g4StatusComboBox.getValue()
         );
+        reqList.add(rr);
+        g4RequestTableView.getItems().add(rr);
 
+        /* .bin files creation */
         File f = null;
         FileOutputStream fos = null;
         ObjectOutputStream oos = null;
@@ -453,7 +516,7 @@ public class ExecutiveDirectorController {
                 fis = new FileInputStream(f);
                 ois = new ObjectInputStream(fis);
                 while (true) {
-                   U3G4_RoutineRequest rr = (U3G4_RoutineRequest) ois.readObject();
+                    U3G4_RoutineRequest rr = (U3G4_RoutineRequest) ois.readObject();
                     reqList.add(rr);
                 }
             }
@@ -471,22 +534,71 @@ public class ExecutiveDirectorController {
     }
 
 
-
     @javafx.fxml.FXML
     public void handleG5VerifySelectedTaskCompletionButton(ActionEvent actionEvent) {
         /*U3G5 TaskCompletionButton*/
+        /*Error Alert*/
+        if (g5TaskIdTextField.getText().isEmpty() || g5TitleTextField.getText().isEmpty()
+                || g5AssignedToTextField.getText().isEmpty() || g5DueDateDP.getValue() == null
+                || g5StatusComboBox.getValue() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Task Completion fields!");
+            alert.showAndWait();
+            return;
+
+            /*Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Task Completion fields!");
+            alert.showAndWait();
+            return;*/
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
+        /*String taskId, String title, String assignedTo, LocalDate dueDate, String status*/
+        U3G5_TaskCompletion tc = new U3G5_TaskCompletion(
+                g5TaskIdTextField.getText(),
+                g5TitleTextField.getText(),
+                g5AssignedToTextField.getText(),
+                g5DueDateDP.getValue(),
+                g5StatusComboBox.getValue()
+        );
+        completionList.add(tc);
+        g5MonitorTableView.getItems().add(tc);
+
+
+        /*Validation with Alert*/
         U3G5_TaskCompletion selected = g5MonitorTableView.getSelectionModel().getSelectedItem();
-        if (selected != null) {
-            if (selected.verifyCompletion()) {
-                g5SummaryLabel.setText("Task " + selected.getTaskId() + " is already Completed!");
-            } else {
-                selected.setStatus("Completed");
-                g5MonitorTableView.refresh();
-                g5SummaryLabel.setText("Verified & marked Completed: " + selected.getTaskId());
-            }
+
+        if (selected == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please select a task from the table first!");
+            alert.showAndWait();
+            return;
+        }
+
+        if (selected.verifyCompletion()) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setContentText("Task " + selected.getTaskId() + " is already Completed!");
+            alert.showAndWait();
+            g5SummaryLabel.setText("Task " + selected.getTaskId() + " is already Completed!");
+        } else {
+            selected.setStatus("Completed");
+            g5MonitorTableView.refresh();
+            g5SummaryLabel.setText("Verified & marked Completed: " + selected.getTaskId());
         }
     }
 
+    /*Adding items to ArrayList and showing it through TableView for .bin files*/
+    /*String taskId, String title, String assignedTo, LocalDate dueDate, String status*/
+    U3G5_TaskCompletion tc = new U3G5_TaskCompletion(
+            g5TaskIdTextField.getText(),
+            g5TitleTextField.getText(),
+            g5AssignedToTextField.getText(),
+            g5DueDateDP.getValue(),
+            g5StatusComboBox.getValue()
+    );
+
+
+    /* .bin files creation */
     private void loadCompletions() {
         completionList.clear();
         File f = new File("U3G5_TaskCompletion.bin");
@@ -502,7 +614,7 @@ public class ExecutiveDirectorController {
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -514,9 +626,19 @@ public class ExecutiveDirectorController {
         g5MonitorTableView.getItems().addAll(completionList);
     }
 
-    @javafx.fxml.FXML
+@javafx.fxml.FXML
     public void handleG1SaveButton(ActionEvent actionEvent) {
         /*U3G1 SaveButton*/
+        /*Error Alert*/
+        if (g1DeptIdTextField.getText().isEmpty() || g1DeptNameTextField.getText().isEmpty()
+                || g1HeadIdTextField.getText().isEmpty() || g1StatusComboBox.getValue() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Department fields!");
+            alert.showAndWait();
+            return;
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
         /*String departmentId, String name, String headId, String status*/
         U3G1_Department d = new U3G1_Department(
                 g1DeptIdTextField.getText(),
@@ -524,6 +646,8 @@ public class ExecutiveDirectorController {
                 g1HeadIdTextField.getText(),
                 g1StatusComboBox.getValue()
         );
+        deptList.add(d);
+        g1DeptTableView.getItems().add(d);
 
         File f = null;
         FileOutputStream fos = null;
@@ -584,6 +708,20 @@ public class ExecutiveDirectorController {
     @javafx.fxml.FXML
     public void handleG7GenerateProgressReportButton(ActionEvent actionEvent) {
         /*U3G7 ProgressReportButton*/
+        /*Error Alert*/
+        if (g7PeriodComboBox.getValue() == null || g7CompletedTextField.getText().isEmpty()
+        || g7PendingTextField.getText().isEmpty() || g7OverdueTextField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Progress Report Fields!");
+            alert.showAndWait();
+            return;
+        }
+        /*Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please enter Request ID and Requester ID!");
+            alert.showAndWait();
+            return;*/
+
+        /*Adding items to ArrayList and showing it through TableView*/
         /*String reportId, String period, int completedCount,
          int pendingCount, int overdueCount*/
         U3G7_DepartmentProgressReport r = new U3G7_DepartmentProgressReport(
@@ -593,6 +731,8 @@ public class ExecutiveDirectorController {
                 Integer.parseInt(g7PendingTextField.getText()),
                 Integer.parseInt(g7OverdueTextField.getText())
         );
+        reportList.add(r);
+        g7ReportTableView.getItems().add(r);
 
         File f = null;
         FileOutputStream fos = null;
@@ -634,7 +774,7 @@ public class ExecutiveDirectorController {
                 }
             }
         } catch (Exception e) {
-            // Reached end of the file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -649,12 +789,28 @@ public class ExecutiveDirectorController {
     @javafx.fxml.FXML
     public void handleG4RejectButton(ActionEvent actionEvent) {
         /*U3G4 RejectButton*/
+        /*Error Alert*/
+        if (g4RequestIdTextField.getText().isEmpty() || g4RequesterIdTextField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please enter Request ID and Requester ID!");
+            alert.showAndWait();
+            return;
+            /*Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please enter Request ID and Requester ID!");
+            alert.showAndWait();
+            return;*/
+        }
+
+        /*Adding items to ArrayList and showing it through TableView*/
         /*String requestId, String requesterId, String status*/
         U3G4_RoutineRequest rr = new U3G4_RoutineRequest(
                 g4RequestIdTextField.getText(),
                 g4RequesterIdTextField.getText(),
                 g4StatusComboBox.getValue()
         );
+        reqList.add(rr);
+        g4RequestTableView.getItems().add(rr);
+
 
         File f = null;
         FileOutputStream fos = null;
@@ -711,6 +867,21 @@ public class ExecutiveDirectorController {
     @javafx.fxml.FXML
     public void handleG6AddAndUpdateRecordButton(ActionEvent actionEvent) {
         /*U3G6 UpdateRecordButton*/
+        /*Error Alert*/
+        if (g6RecordIdTextField.getText().isEmpty() || g6PeriodComboBox.getValue() == null
+        || g6MetricsTextField.getText().isEmpty() || g6EditedByTextField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all performance record files!");
+            alert.showAndWait();
+            return;
+
+            /*Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all performance record files!");
+            alert.showAndWait();
+            return;*/
+        }
+
+        /*Adding items to ArrayList & showing it through TableView*/
         /*String recordId, String period, String metrics, String editedBy*/
         U3G6_PerformanceRecord pr = new U3G6_PerformanceRecord(
                 g6RecordIdTextField.getText(),
@@ -718,6 +889,8 @@ public class ExecutiveDirectorController {
                 g6MetricsTextField.getText(),
                 g6EditedByTextField.getText()
         );
+        perfmList.add(pr);
+        g6PerformanceTableView.getItems().add(pr);
 
         File f = null;
         FileOutputStream fos = null;
@@ -774,6 +947,21 @@ public class ExecutiveDirectorController {
     @javafx.fxml.FXML
     public void handleG3ReviewButton(ActionEvent actionEvent) {
         /*U3G3 ReviewButton*/
+        /*Error Alert*/
+        if (g3SubIdTextField.getText().isEmpty() || g3SubmitterIdTextField.getText().isEmpty()
+                || g3AttachmentsTextField.getText().isEmpty() || g3StatusComboBox.getValue() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all Submission fields!");
+            alert.showAndWait();
+            return;
+
+            /*Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Please fill in all performance record files!");
+            alert.showAndWait();
+            return;*/
+        }
+
+        /*Adding items to ArrayList & showing it through TableView*/
         /*String submissionId, String submitterId, String attachments, String status*/
         U3G3_WorkSubmission ws = new U3G3_WorkSubmission(
                 g3SubIdTextField.getText(),
@@ -781,6 +969,8 @@ public class ExecutiveDirectorController {
                 g3AttachmentsTextField.getText(),
                 g3StatusComboBox.getValue()
         );
+        subList.add(ws);
+        g3SubmissionTableView.getItems().add(ws);
 
         File f = null;
         FileOutputStream fos = null;
@@ -822,7 +1012,7 @@ public class ExecutiveDirectorController {
                 }
             }
         } catch (Exception e) {
-            // Reached end of file
+            //
         } finally {
             try {
                 if (ois != null) ois.close();
@@ -836,11 +1026,19 @@ public class ExecutiveDirectorController {
 
     @javafx.fxml.FXML
     public void handleG5FilterAndLoadTaskButton(ActionEvent actionEvent) {
-        /*U3G5 filteringbutton*/
+        /*U3G5 filtering & Load task button*/
+        /*Error alert for filtering*/
+        if (completionList.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setContentText("No tasks found!!");
+            alert.showAndWait();
+            return;
+        }
 
         g5MonitorTableView.getItems().clear();
         String selectedStatus = g5FilterStatusComboBox.getValue();
 
+        /*Filtering part to show in TableView*/
         if (selectedStatus == null || selectedStatus.equals("All")) {
             g5MonitorTableView.getItems().addAll(completionList);
         } else {
