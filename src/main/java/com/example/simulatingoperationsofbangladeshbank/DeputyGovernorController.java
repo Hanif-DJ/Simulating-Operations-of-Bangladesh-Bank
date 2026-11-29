@@ -307,14 +307,15 @@ public class DeputyGovernorController
     public void CloseCoordButtonOA(ActionEvent actionEvent) {
         String id = CoordIdTextField.getText();
         if (id.isEmpty()) {
-            Alert alert=new Alert(Alert.AlertType.ERROR);
+            Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setContentText("enter the coordination id");
             alert.showAndWait();
             return;
         }
         boolean found = false;
-        for (CoordinationItem c:coordList) {
+        for (CoordinationItem c : coordList) {
             if (c.getCoordId().equalsIgnoreCase(id)) {
+                c.setStatus("Closed");
                 found = true;
                 break;
             }
@@ -325,6 +326,7 @@ public class DeputyGovernorController
             alert.showAndWait();
             return;
         }
+        CoordTableView.refresh();
     }
 
     @javafx.fxml.FXML
@@ -354,6 +356,14 @@ public class DeputyGovernorController
                 return;
             }
         }
+        CoordinationItem c = new CoordinationItem(
+                id,
+                depts,
+                deadline,
+                status,
+                instruction);
+        coordList.add(c);
+        CoordTableView.getItems().add(c);
     }
 
     @javafx.fxml.FXML
@@ -403,6 +413,14 @@ public class DeputyGovernorController
                 return;
             }
         }
+        OfficerRecommendation rec = new OfficerRecommendation(
+                id,
+                dept,
+                summary,
+                outcome,
+                remarks);
+        recList.add(rec);
+        RecTableView.getItems().add(rec);
     }
 
     @javafx.fxml.FXML
@@ -451,6 +469,14 @@ public class DeputyGovernorController
                 alert.showAndWait();
                 return;
             }
+            SupervisoryInstruction ins = new SupervisoryInstruction(
+                    id,
+                    dept,
+                    priority,
+                    dueDate,
+                    note);
+            instructionList.add(ins);
+            SupervisionTableView.getItems().add(ins);
         }
     }
 
@@ -481,6 +507,9 @@ public class DeputyGovernorController
                 return;
             }
         }
+        DelegatedDecision d=new DelegatedDecision(id, dept, details, decision, remarks);
+        delegatedList.add(d);
+        DelegatedTableView.getItems().add(d);
     }
 
     @javafx.fxml.FXML
@@ -510,6 +539,14 @@ public class DeputyGovernorController
                 return;
             }
         }
+        PolicyReview pr = new PolicyReview(
+                id,
+                period,
+                status,
+                deviation,
+                remarks);
+        policyReviewList.add(pr);
+        PolicyTableView.getItems().add(pr);
     }
 
     @javafx.fxml.FXML
@@ -553,6 +590,15 @@ public class DeputyGovernorController
                 return;
             }
         }
+        DepartmentReport r = new DepartmentReport(
+                id,
+                dept,
+                period,
+                status,
+                remarks
+                       );
+        deptReportList.add(r);
+        ReportTableView.getItems().add(r);
     }
 
     @javafx.fxml.FXML
@@ -576,6 +622,14 @@ public class DeputyGovernorController
                 return;
             }
         }
+        CriticalAlert c = new CriticalAlert(
+                id,
+                dept,
+                severity,
+                status,
+                assessment);
+        issueList.add(c);
+        IssueTableView.getItems().add(c);
     }
 
     @javafx.fxml.FXML
@@ -605,6 +659,14 @@ public class DeputyGovernorController
                 return;
             }
         }
+        ComplianceRecord cr=new ComplianceRecord(
+                id,
+                dept,
+                dueDate,
+                status,
+                finding);
+        complianceList.add(cr);
+        ComplianceTableView.getItems().add(cr);
     }
 
     @javafx.fxml.FXML

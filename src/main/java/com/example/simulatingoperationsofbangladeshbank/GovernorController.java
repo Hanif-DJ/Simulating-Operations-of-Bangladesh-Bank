@@ -3,6 +3,11 @@ package com.example.simulatingoperationsofbangladeshbank;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import java.io.IOException;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -292,6 +297,9 @@ public class GovernorController {
         String period = g4PeriodComboBox.getValue();
         String version = g4ReportVersionTextField.getText();
         String status = ReviewStatusComboBox.getValue();
+        String remarks=g4RemarksTextField.getText();
+
+
 
         // check all the fields
         if (id.isEmpty()||period==null||version.isEmpty()||status == null) {
@@ -302,7 +310,7 @@ public class GovernorController {
         }
 
         // duplicate report id
-        for (InstitutionalReport r : reportList) {
+        for (InstitutionalReport r:reportList) {
             if (r.getReportId().equalsIgnoreCase(id)) {
                 Alert alert= new Alert(Alert.AlertType.ERROR);
                 alert.setContentText("report id already exist");
@@ -310,6 +318,14 @@ public class GovernorController {
                 return;
             }
         }
+        InstitutionalReport r = new InstitutionalReport(
+                id,
+                period,
+                version,
+                status,
+                remarks);
+        reportList.add(r);
+        ReportTableView.getItems().add(r);
 
 
     }
@@ -343,6 +359,7 @@ public class GovernorController {
         String period = g4PeriodComboBox.getValue();
         String version = g4ReportVersionTextField.getText();
         String remarks = g4RemarksTextField.getText();
+        String status ="Correction Requested";
         // need all fields data
         if (id.isEmpty()||period ==null||version.isEmpty()||remarks.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -350,10 +367,47 @@ public class GovernorController {
             alert.showAndWait();
             return;
         }
+
+        InstitutionalReport r = new InstitutionalReport(
+                id,
+                period,
+                version,
+                status,
+                remarks);
+        reportList.add(r);
+        ReportTableView.getItems().add(r);
     }
 
     @javafx.fxml.FXML
     public void ConfirmReviewButtonOA(ActionEvent actionEvent) {
+        String id=IndicatorIdTextField.getText();
+        String period=ReportingPeriodComboBox.getValue();
+        String dept=DepartmentComboBox.getValue();
+        String risk=RiskFlagComboBox.getValue();
+        String remarks=GovernorRemarksTextField.getText();
+        if (id.isEmpty()||period==null||dept==null||risk==null||remarks.isEmpty()){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("fill all the req fields");
+            alert.showAndWait();
+            return;
+        }
+        for (StabilityIndicator s:stabilityList) {
+            if (s.getIndicatorId().equalsIgnoreCase(id)) {
+                Alert alert =new Alert(Alert.AlertType.ERROR);
+                alert.setContentText("id already exists");
+                alert.showAndWait();
+                return;
+            }
+        }
+        StabilityIndicator s = new StabilityIndicator(
+                id,
+                period,
+                dept,
+                risk,
+                remarks);
+        stabilityList.add(s);
+        g2StabilityTableView.getItems().add(s);
+        StatusSummaryLabel.setText("Review Confirmed");
     }
 
     @javafx.fxml.FXML
@@ -386,6 +440,22 @@ public class GovernorController {
                 return;
             }
         }
+
+        // private String requestId;
+        //    private String department;
+        //    private String requestSummary;
+        //    private String decision;
+        //    private String conditions;
+
+        MajorDecision md = new MajorDecision(
+                id,
+                dept,
+                summary,
+                decision,
+                conditions);
+        majorDecisionList.add(md);
+        MajorDecisionTableView.getItems().add(md);
+
 
     }
 
@@ -427,14 +497,6 @@ public class GovernorController {
             alert.setContentText("No institutional reports found.");
             alert.showAndWait();
             return;
-        }
-        String decision=selectDecisionComboBox.getValue();
-        ProposalTableView.getItems().clear();
-
-        for (PolicyProposal p:proposalList) {
-            if (decision==null||p.getDecision().equalsIgnoreCase(decision)){
-                ProposalTableView.getItems().add(p);
-            }
         }
         String period=g4PeriodComboBox.getValue();
         ReportTableView.getItems().clear();
@@ -515,16 +577,24 @@ public class GovernorController {
             alert.showAndWait();
             return;
         }
+        String decision=selectDecisionComboBox.getValue();
+        ProposalTableView.getItems().clear();
+        for (PolicyProposal p:proposalList) {
+            if (decision==null||p.getDecision().equalsIgnoreCase(decision)){
+                ProposalTableView.getItems().add(p);
+            }
+        }
 
     }
 
     @javafx.fxml.FXML
     public void ConfirmDecisionOA(ActionEvent actionEvent) {
-        String id=ProposalIdTextField.getText();
-        String title =PolicyTitleTextField.getText();
-        String preparedBy=PreparedByTextField.getText();
-        String decision=selectDecisionComboBox.getValue();
-        String note =DecisonNoteTextField.getText();
+        String id = ProposalIdTextField.getText();
+        String title = PolicyTitleTextField.getText();
+        String preparedBy = PreparedByTextField.getText();
+        String decision = selectDecisionComboBox.getValue();
+        String note = DecisonNoteTextField.getText();
+
         // empty req fields
         if (id.isEmpty()||title.isEmpty()||preparedBy.isEmpty()||decision == null){
             Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -533,7 +603,7 @@ public class GovernorController {
             return;
         }
         // decision need if rejected or return clicked
-        if (decision.equals("Rejected")||decision.equals("Returned for Revision")&&note.isEmpty()) {
+        if ((decision.equals("Rejected")||decision.equals("Returned for Revision"))&&note.isEmpty()) {
             Alert alert=new Alert(Alert.AlertType.ERROR);
             alert.setContentText("Decision Note is required");
             alert.showAndWait();
@@ -549,9 +619,23 @@ public class GovernorController {
             }
         }
 
+        PolicyProposal p = new PolicyProposal(
+                id,
+                title,
+                preparedBy,
+                decision,
+                note);
+        proposalList.add(p);
+        ProposalTableView.getItems().add(p);
+
     }
 
     @javafx.fxml.FXML
-    public void signOutButtonOA(ActionEvent actionEvent) {
+    public void signOutButtonOA(ActionEvent actionEvent) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Login.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+        stage.setScene(scene);
+        stage.show();
     }
 }
