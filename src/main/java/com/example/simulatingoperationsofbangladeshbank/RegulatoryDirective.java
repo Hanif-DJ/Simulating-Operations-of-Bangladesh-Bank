@@ -68,4 +68,8 @@ public class RegulatoryDirective implements Serializable {
                 ", remarks='" + remarks + '\'' +
                 '}';
     }
+
+    public int getEffectiveYear() {
+        return effectiveDate.getYear();
+    }
 }

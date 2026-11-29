@@ -265,20 +265,20 @@ public class GovernorController {
 
     @javafx.fxml.FXML
     public void IssueEmergencyDirectionButton(ActionEvent actionEvent) {
-        String id = g7IncidentIdTextField.getText();
-        String dept = g7SourceDeptComboBox.getValue();
-        String severity = g7SeverityComboBox.getValue();
-        String status = g7StatusComboBox.getValue();
-        String direction = g7DirectionTextField.getText();
+        String id =g7IncidentIdTextField.getText();
+        String dept =g7SourceDeptComboBox.getValue();
+        String severity=g7SeverityComboBox.getValue();
+        String status =g7StatusComboBox.getValue();
+        String direction =g7DirectionTextField.getText();
         if (id.isEmpty()||dept==null||severity==null||status== null||direction.isEmpty()){
-            Alert alert = new Alert(Alert.AlertType.ERROR);
+            Alert alert =new Alert(Alert.AlertType.ERROR);
             alert.setContentText("fill the req fields");
             alert.showAndWait();
             return;
         }
         for (CriticalAlert c : alertList) {
             if (c.getIncidentId().equalsIgnoreCase(id)) {
-                Alert alert = new Alert(Alert.AlertType.ERROR);
+                Alert alert =new Alert(Alert.AlertType.ERROR);
                 alert.setContentText("id already exists");
                 alert.showAndWait();
                 return;
@@ -295,7 +295,7 @@ public class GovernorController {
 
         // check all the fields
         if (id.isEmpty()||period==null||version.isEmpty()||status == null) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
+            Alert alert= new Alert(Alert.AlertType.ERROR);
             alert.setContentText("Please fill in Report ID, Reporting Period, Report Version, and Review Status.");
             alert.showAndWait();
             return;
@@ -304,7 +304,7 @@ public class GovernorController {
         // duplicate report id
         for (InstitutionalReport r : reportList) {
             if (r.getReportId().equalsIgnoreCase(id)) {
-                Alert alert = new Alert(Alert.AlertType.ERROR);
+                Alert alert= new Alert(Alert.AlertType.ERROR);
                 alert.setContentText("report id already exist");
                 alert.showAndWait();
                 return;
@@ -329,7 +329,7 @@ public class GovernorController {
         }
         for (OperationalPlan p : planList) {
             if (p.getPlanId().equalsIgnoreCase(id)&&p.getVersion().equalsIgnoreCase(version)){
-                Alert alert = new Alert(Alert.AlertType.ERROR);
+                Alert alert=new Alert(Alert.AlertType.ERROR);
                 alert.setContentText("id is already in the list");
                 alert.showAndWait();
                 return;
@@ -344,7 +344,7 @@ public class GovernorController {
         String version = g4ReportVersionTextField.getText();
         String remarks = g4RemarksTextField.getText();
         // need all fields data
-        if (id.isEmpty()||period == null||version.isEmpty()||remarks.isEmpty()) {
+        if (id.isEmpty()||period ==null||version.isEmpty()||remarks.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setContentText("fill all the fields");
             alert.showAndWait();
@@ -396,7 +396,7 @@ public class GovernorController {
         LocalDate effDate = EffectiveDatePicker.getValue();
         String decision = g5DecisionComboBox.getValue();
         String remarks = g5RemarksTextField.getText();
-        if (id.isEmpty() || title.isEmpty() || effDate == null || decision == null || remarks.isEmpty()) {
+        if (id.isEmpty() ||title.isEmpty()||effDate ==null||decision== null ||remarks.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setContentText("fill all the fields");
             alert.showAndWait();
@@ -470,7 +470,7 @@ public class GovernorController {
         String direction= StrategicDirectionTextField.getText();
 
         if (dept==null||period==null||target.isEmpty()||actual.isEmpty()||risk == null||direction.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
+            Alert alert= new Alert(Alert.AlertType.ERROR);
             alert.setContentText("fill the req fields");
             alert.showAndWait();
             return;
@@ -534,7 +534,7 @@ public class GovernorController {
         }
         // decision need if rejected or return clicked
         if (decision.equals("Rejected")||decision.equals("Returned for Revision")&&note.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
+            Alert alert=new Alert(Alert.AlertType.ERROR);
             alert.setContentText("Decision Note is required");
             alert.showAndWait();
             return;
@@ -542,7 +542,7 @@ public class GovernorController {
         // for duplicate id
         for (PolicyProposal p: proposalList) {
             if (p.getProposalId().equalsIgnoreCase(id)) {
-                Alert alert = new Alert(Alert.AlertType.ERROR);
+                Alert alert=new Alert(Alert.AlertType.ERROR);
                 alert.setContentText("id is already exists");
                 alert.showAndWait();
                 return;

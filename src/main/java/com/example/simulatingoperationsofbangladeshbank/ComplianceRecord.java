@@ -68,4 +68,8 @@ public class ComplianceRecord implements Serializable {
                 ", complianceFinding='" + complianceFinding + '\'' +
                 '}';
     }
+
+    public int getDueYear() {
+        return dueDate.getYear();
+    }
 }

@@ -485,11 +485,11 @@ public class DeputyGovernorController
 
     @javafx.fxml.FXML
     public void SubmitEvalButtonOA(ActionEvent actionEvent) {
-        String id = PolicyIdTextField.getText().trim();
+        String id = PolicyIdTextField.getText();
         String period = g3PeriodComboBox.getValue();
         String status = g3StatusComboBox.getValue();
-        String deviation = DeviationTextField.getText().trim();
-        String remarks = EvaluationRemarksTextField.getText().trim();
+        String deviation = DeviationTextField.getText();
+        String remarks = EvaluationRemarksTextField.getText();
         if (id.isEmpty()||period==null||status==null||remarks.isEmpty()){
             Alert alert=new Alert(Alert.AlertType.ERROR);
             alert.setContentText("fill all the req fields");
@@ -524,8 +524,8 @@ public class DeputyGovernorController
         String status= g3StatusComboBox.getValue();
         PolicyTableView.getItems().clear();
         for (PolicyReview pr:policyReviewList) {
-            boolean matchPeriod=(period == null)||pr.getReviewPeriod().equalsIgnoreCase(period);
-            boolean matchStatus=(status == null)||pr.getImplStatus().equalsIgnoreCase(status);
+            boolean matchPeriod=(period==null)||pr.getReviewPeriod().equalsIgnoreCase(period);
+            boolean matchStatus=(status==null)||pr.getImplStatus().equalsIgnoreCase(status);
             if (matchPeriod && matchStatus) {
                 PolicyTableView.getItems().add(pr);
             }
@@ -557,13 +557,13 @@ public class DeputyGovernorController
 
     @javafx.fxml.FXML
     public void EscalateGovernorButtonOA(ActionEvent actionEvent) {
-        String id = IssueIdTextField.getText().trim();
+        String id = IssueIdTextField.getText();
         String dept = IssueSourceDeptComboBox.getValue();
         String severity = SeverityComboBox.getValue();
         String status = IssueStatusComboBox.getValue();
-        String assessment = AssessmentTextField.getText().trim();
+        String assessment = AssessmentTextField.getText();
         if (id.isEmpty()||dept==null||severity==null||status== null ||assessment.isEmpty()){
-            Alert alert = new Alert(Alert.AlertType.ERROR);
+            Alert alert=new Alert(Alert.AlertType.ERROR);
             alert.setContentText("fill all the fields");
             alert.showAndWait();
             return;
@@ -580,13 +580,13 @@ public class DeputyGovernorController
 
     @javafx.fxml.FXML
     public void SaveComplianceButtonOA(ActionEvent actionEvent) {
-        String id = DecisionIdTextField.getText().trim();
+        String id = DecisionIdTextField.getText();
         String dept = AssignedDeptComboBox.getValue();
         LocalDate dueDate = ComplianceDueDatePicker.getValue();
         String status = ComplianceStatusComboBox.getValue();
-        String finding = FindingTextField.getText().trim();
-        if (id.isEmpty() || dept == null || dueDate == null || status == null) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
+        String finding = FindingTextField.getText();
+        if (id.isEmpty() ||dept == null||dueDate== null|| status == null) {
+            Alert alert =new Alert(Alert.AlertType.ERROR);
             alert.setContentText("fill all the req fields");
             alert.showAndWait();
             return;

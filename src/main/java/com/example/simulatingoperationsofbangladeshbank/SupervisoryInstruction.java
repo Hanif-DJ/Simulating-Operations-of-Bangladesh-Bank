@@ -68,4 +68,8 @@ public class SupervisoryInstruction implements Serializable {
                 ", supervisoryNote='" + supervisoryNote + '\'' +
                 '}';
     }
+
+    public int getDueYear() {
+        return dueDate.getYear();
+    }
 }

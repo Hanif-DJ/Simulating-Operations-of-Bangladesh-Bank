@@ -68,4 +68,8 @@ public class CoordinationItem implements Serializable {
                 ", coordInstruction='" + coordInstruction + '\'' +
                 '}';
     }
+
+    public int getDeadlineYear() {
+        return deadline.getYear();
+    }
 }
