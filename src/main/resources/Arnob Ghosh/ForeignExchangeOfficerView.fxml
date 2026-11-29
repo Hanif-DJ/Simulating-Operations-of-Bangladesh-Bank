@@ -115,7 +115,7 @@
                         <Button layoutX="561.0" layoutY="80.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="131.0" text="Clear" />
                         <TableView fx:id="tableview4" layoutX="11.0" layoutY="126.0" prefHeight="246.0" prefWidth="675.0">
                           <columns>
-                            <TableColumn fx:id="purchaseDtableview" prefWidth="135.20001602172852" text="Purchase ID" />
+                            <TableColumn fx:id="purchaseiDtableview" prefWidth="135.20001602172852" text="Purchase ID" />
                             <TableColumn fx:id="purchasecurrencyTableview" prefWidth="76.0" text="Currency" />
                               <TableColumn fx:id="amounttv" minWidth="0.0" prefWidth="99.99998474121094" text="Amount" />
                               <TableColumn fx:id="purchasestatustv" prefWidth="98.39996337890625" text="Status" />
@@ -141,7 +141,7 @@
                         <Button layoutX="552.0" layoutY="84.0" mnemonicParsing="false" onAction="#ClearOA" prefHeight="26.0" prefWidth="131.0" text="Clear" />
                         <TableView fx:id="tableview5" layoutX="11.0" layoutY="125.0" prefHeight="246.0" prefWidth="675.0">
                            <columns>
-                              <TableColumn fx:id="sellDtableview1" prefWidth="135.20001602172852" text="sell ID" />
+                              <TableColumn fx:id="sellIDtableview1" prefWidth="135.20001602172852" text="sell ID" />
                               <TableColumn fx:id="sellscurrencyTableview" prefWidth="76.0" text="Currency" />
                               <TableColumn fx:id="amounttv1" minWidth="0.0" prefWidth="99.99998474121094" text="Amount" />
                               <TableColumn fx:id="sellstatustv" prefWidth="98.39996337890625" text="Status" />

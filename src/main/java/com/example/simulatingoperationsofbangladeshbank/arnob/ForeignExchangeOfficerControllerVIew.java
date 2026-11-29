@@ -4,37 +4,40 @@ import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.scene.control.*;
 
+import javax.print.DocFlavor;
+import java.time.LocalDate;
+
 public class ForeignExchangeOfficerControllerVIew {
     @javafx.fxml.FXML
-    private ComboBox transictionTypeCMB;
+    private ComboBox<String> transictionTypeCMB;
     @javafx.fxml.FXML
-    private TableColumn asofdateTableview;
+    private TableColumn<U7G3_FOREIGN_RESERVE_LEDGER, LocalDate> asofdateTableview;
     @javafx.fxml.FXML
-    private TableColumn purchasestatustv;
+    private TableColumn<U7G4_FX_PURCHASES_AWAITING_CONFIRMATION , String> purchasestatustv;
     @javafx.fxml.FXML
-    private TableColumn reportIDTV;
+    private TableColumn<U7G8_FX_ACTIVITY_REPORTS, Integer> reportIDTV;
     @javafx.fxml.FXML
     private TabPane tabpane;
     @javafx.fxml.FXML
-    private TableColumn txnidTV;
+    private TableColumn<U7G6_RESERVE_MOVEMENT_MONITOR, String> txnidTV;
     @javafx.fxml.FXML
     private TextField sellrateTF;
     @javafx.fxml.FXML
-    private ComboBox reporttypeCMB;
+    private ComboBox<String> reporttypeCMB;
     @javafx.fxml.FXML
     private TextField fxratecurrencyCodeTF;
     @javafx.fxml.FXML
-    private TableColumn amounttv1;
+    private TableColumn<U7G5_FX_SALES_AWAITING_CONFIRMATION, Float> amounttv1;
     @javafx.fxml.FXML
-    private TableColumn fxratecurrencytableview;
+    private TableColumn<U7G1_Daily_FX_Rate_Register, String> fxratecurrencytableview;
     @javafx.fxml.FXML
     private TextField amountTF3;
     @javafx.fxml.FXML
     private TextField monitorcurrencycodeTF;
     @javafx.fxml.FXML
-    private TableColumn sellscurrencyTableview;
+    private TableColumn<U7G5_FX_SALES_AWAITING_CONFIRMATION, String> sellscurrencyTableview;
     @javafx.fxml.FXML
-    private TableColumn sellstatustv;
+    private TableColumn<U7G5_FX_SALES_AWAITING_CONFIRMATION,String> sellstatustv;
     @javafx.fxml.FXML
     private Tab reportTP;
     @javafx.fxml.FXML
@@ -44,29 +47,25 @@ public class ForeignExchangeOfficerControllerVIew {
     @javafx.fxml.FXML
     private Tab managefxrateTP;
     @javafx.fxml.FXML
-    private TableColumn sellratetableview;
+    private TableColumn<U7G5_FX_SALES_AWAITING_CONFIRMATION, Float> sellratetableview;
     @javafx.fxml.FXML
     private Tab fcinstructionTP;
     @javafx.fxml.FXML
-    private TableColumn sellDtableview1;
-    @javafx.fxml.FXML
-    private TableColumn amounttv11;
+    private TableColumn<U7G6_RESERVE_MOVEMENT_MONITOR, Float> amounttv11;
     @javafx.fxml.FXML
     private TextField buyrateTF;
     @javafx.fxml.FXML
-    private TableColumn dealercodeTV;
+    private TableColumn<U7G7_AUTHORIZED_DEALER_REGISTER, String> dealercodeTV;
     @javafx.fxml.FXML
-    private TableColumn purchaseDtableview;
+    private TableColumn< U7G6_RESERVE_MOVEMENT_MONITOR, String> Typetv;
     @javafx.fxml.FXML
-    private TableColumn Typetv;
-    @javafx.fxml.FXML
-    private TableColumn InstructionIDTableview;
+    private TableColumn<U7G2_FX_TRANSACTION_INSTRUCTIONS, String> InstructionIDTableview;
     @javafx.fxml.FXML
     private Label currencycodeTF;
     @javafx.fxml.FXML
     private DatePicker FromdateDP;
     @javafx.fxml.FXML
-    private TableColumn statustv;
+    private TableColumn<U7G7_AUTHORIZED_DEALER_REGISTER, String> statustv;
     @javafx.fxml.FXML
     private DatePicker InstructionDateDP;
     @javafx.fxml.FXML
@@ -80,83 +79,83 @@ public class ForeignExchangeOfficerControllerVIew {
     @javafx.fxml.FXML
     private DatePicker effectiveDateDP;
     @javafx.fxml.FXML
-    private TableColumn date;
+    private TableColumn<U7G6_RESERVE_MOVEMENT_MONITOR, LocalDate> date;
     @javafx.fxml.FXML
     private Label currencycodeTF111;
     @javafx.fxml.FXML
     private Tab purchaseTP;
     @javafx.fxml.FXML
-    private TableColumn reverseCurrencyTableview;
+    private TableColumn<U8G3_PAYMENTS_AWAITING_VERIFICATION, String> reverseCurrencyTableview;
     @javafx.fxml.FXML
-    private TableView tableview2;
+    private TableView<U7G2_FX_TRANSACTION_INSTRUCTIONS> tableview2;
     @javafx.fxml.FXML
-    private TableView tableview1;
+    private TableView<U7G1_Daily_FX_Rate_Register> tableview1;
     @javafx.fxml.FXML
     private TextField dealercodeTF;
     @javafx.fxml.FXML
-    private TableColumn dealerNameTV;
+    private TableColumn<U7G7_AUTHORIZED_DEALER_REGISTER,String> dealerNameTV;
     @javafx.fxml.FXML
-    private TableColumn PeriodTV;
+    private TableColumn<U7G8_FX_ACTIVITY_REPORTS, LocalDate> PeriodTV;
     @javafx.fxml.FXML
-    private TableColumn typTableview;
+    private TableColumn<U7G2_FX_TRANSACTION_INSTRUCTIONS, DocFlavor.STRING> typTableview;
     @javafx.fxml.FXML
     private DatePicker AsofDateDP;
     @javafx.fxml.FXML
     private Tab salesTP;
     @javafx.fxml.FXML
-    private TableColumn buyrateTableview;
+    private TableColumn<U7G1_Daily_FX_Rate_Register, String> buyrateTableview;
     @javafx.fxml.FXML
-    private TableColumn GenerationONTV;
+    private TableColumn<U7G8_FX_ACTIVITY_REPORTS, DocFlavor.STRING> GenerationONTV;
     @javafx.fxml.FXML
     private TextField reserveCurrencycodeTF;
     @javafx.fxml.FXML
-    private TableColumn purchasecurrencyTableview;
+    private TableColumn<U7G4_FX_PURCHASES_AWAITING_CONFIRMATION, String> purchasecurrencyTableview;
     @javafx.fxml.FXML
-    private TableView tableview6;
+    private TableView<U7G6_RESERVE_MOVEMENT_MONITOR> tableview6;
     @javafx.fxml.FXML
-    private TableView tableview5;
+    private TableView<U7G5_FX_SALES_AWAITING_CONFIRMATION> tableview5;
     @javafx.fxml.FXML
-    private TableView tableview4;
+    private TableView<U7G4_FX_PURCHASES_AWAITING_CONFIRMATION> tableview4;
     @javafx.fxml.FXML
-    private TableView tableview3;
+    private TableView<U7G3_FOREIGN_RESERVE_LEDGER> tableview3;
     @javafx.fxml.FXML
     private TextField saleIdTf;
     @javafx.fxml.FXML
-    private TableView tableview8;
+    private TableView<U7G8_FX_ACTIVITY_REPORTS> tableview8;
     @javafx.fxml.FXML
-    private TableView tableview7;
+    private TableView<U7G7_AUTHORIZED_DEALER_REGISTER> tableview7;
     @javafx.fxml.FXML
     private TextField fxinstructionCurrencyCodeTF;
     @javafx.fxml.FXML
-    private ComboBox StatusCMB1;
+    private ComboBox<String> StatusCMB1;
     @javafx.fxml.FXML
     private Label currencycodeTF11;
     @javafx.fxml.FXML
     private Label currencycodeTF1;
     @javafx.fxml.FXML
-    private TableColumn amounttv;
+    private TableColumn<U7G4_FX_PURCHASES_AWAITING_CONFIRMATION, Float> amounttv;
     @javafx.fxml.FXML
     private Label currencycodeTF2;
     @javafx.fxml.FXML
     private DatePicker reportTodateDP;
     @javafx.fxml.FXML
-    private TableColumn balenceTv;
+    private TableColumn<U7G6_RESERVE_MOVEMENT_MONITOR, Float> balenceTv;
     @javafx.fxml.FXML
-    private TableColumn fcinstructioncurrencyTableview;
+    private TableColumn<U7G2_FX_TRANSACTION_INSTRUCTIONS, String> fcinstructioncurrencyTableview;
     @javafx.fxml.FXML
-    private ComboBox StatusCMB11;
+    private ComboBox<String> StatusCMB11;
     @javafx.fxml.FXML
-    private ComboBox StatusCMB;
+    private ComboBox<String> StatusCMB;
     @javafx.fxml.FXML
-    private TableColumn monitorcurrencyTableview;
+    private TableColumn<U7G6_RESERVE_MOVEMENT_MONITOR, String> monitorcurrencyTableview;
     @javafx.fxml.FXML
     private Tab authorisedealerTP;
     @javafx.fxml.FXML
-    private TableColumn ReservebalenceTableview;
+    private TableColumn<U7G3_FOREIGN_RESERVE_LEDGER, Float> ReservebalenceTableview;
     @javafx.fxml.FXML
-    private TableColumn effectivedatetableview;
+    private TableColumn<U7G1_Daily_FX_Rate_Register, LocalDate> effectivedatetableview;
     @javafx.fxml.FXML
-    private TableColumn amountTableview;
+    private TableColumn<U7G2_FX_TRANSACTION_INSTRUCTIONS, Float > amountTableview;
     @javafx.fxml.FXML
     private TextField dealerNameTF;
     @javafx.fxml.FXML
@@ -168,9 +167,13 @@ public class ForeignExchangeOfficerControllerVIew {
     @javafx.fxml.FXML
     private DatePicker monitorTodateDP;
     @javafx.fxml.FXML
-    private TableColumn reporttypeTV;
+    private TableColumn<U7G8_FX_ACTIVITY_REPORTS, String> reporttypeTV;
     @javafx.fxml.FXML
-    private TableColumn instrumentdateTableview;
+    private TableColumn<U7G2_FX_TRANSACTION_INSTRUCTIONS, LocalDate> instrumentdateTableview;
+    @javafx.fxml.FXML
+    private TableColumn< U7G5_FX_SALES_AWAITING_CONFIRMATION, String> sellIDtableview1;
+    @javafx.fxml.FXML
+    private TableColumn<U7G4_FX_PURCHASES_AWAITING_CONFIRMATION, String> purchaseiDtableview;
 
     @javafx.fxml.FXML
     public void AddsellOA(ActionEvent actionEvent) {
