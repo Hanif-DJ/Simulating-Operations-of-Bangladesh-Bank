@@ -131,7 +131,7 @@
                <content>
                   <AnchorPane fx:id="g5AnchorPane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
-                        <TableView fx:id="g5MonitorTableView" layoutY="187.0" prefHeight="251.0" prefWidth="766.0">
+                        <TableView fx:id="g5MonitorTableView" layoutY="284.0" prefHeight="251.0" prefWidth="766.0">
                           <columns>
                             <TableColumn fx:id="g5TaskIdCol" prefWidth="92.0" text="Task ID" />
                             <TableColumn fx:id="g5TitleCol" prefWidth="168.0" text="Title" />
@@ -140,11 +140,21 @@
                               <TableColumn fx:id="g5StatusCol" prefWidth="165.0" text="Status" />
                           </columns>
                         </TableView>
-                        <Text layoutX="26.0" layoutY="45.0" text="Filter Status:" wrappingWidth="76.5703125" />
-                        <ComboBox fx:id="g5FilterStatusComboBox" layoutX="103.0" layoutY="28.0" prefWidth="150.0" promptText="Select Status" />
-                        <Button layoutX="319.0" layoutY="28.0" mnemonicParsing="false" onAction="#handleG5FilterAndLoadTaskButton" text="Filter &amp; Load Tasks" />
-                        <Button layoutX="499.0" layoutY="28.0" mnemonicParsing="false" onAction="#handleG5VerifySelectedTaskCompletionButton" text="Verify Selected Task Completion" />
-                        <Label fx:id="g5SummaryLabel" layoutX="26.0" layoutY="84.0" prefHeight="63.0" prefWidth="673.0" text="Completion Summary:" />
+                        <Text layoutX="24.0" layoutY="192.0" text="Filter Status:" wrappingWidth="76.5703125" />
+                        <ComboBox fx:id="g5FilterStatusComboBox" layoutX="108.0" layoutY="175.0" prefWidth="150.0" promptText="Select Status" />
+                        <Button layoutX="313.0" layoutY="175.0" mnemonicParsing="false" onAction="#handleG5FilterAndLoadTaskButton" text="Filter &amp; Load Tasks" />
+                        <Button layoutX="290.0" layoutY="141.0" mnemonicParsing="false" onAction="#handleG5VerifySelectedTaskCompletionButton" text="Verify Selected Task Completion" />
+                        <Label fx:id="g5SummaryLabel" layoutX="35.0" layoutY="213.0" prefHeight="63.0" prefWidth="673.0" text="Completion Summary:" />
+                        <Text layoutX="35.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Task Id:" wrappingWidth="55.59765625" />
+                        <TextField fx:id="g5TaskIdTextField" layoutX="91.0" layoutY="17.0" />
+                        <Text layoutX="25.0" layoutY="68.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Task Title:" wrappingWidth="63.0" />
+                        <TextField fx:id="g5TitleTextField" layoutX="91.0" layoutY="51.0" />
+                        <Text layoutX="14.0" layoutY="102.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Assigned To:" wrappingWidth="78.0" />
+                        <TextField fx:id="g5AssignedToTextField" layoutX="91.0" layoutY="85.0" />
+                        <Text layoutX="22.0" layoutY="130.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Due Date:" wrappingWidth="63.0" />
+                        <DatePicker fx:id="g5DueDateDP" layoutX="91.0" layoutY="113.0" />
+                        <Text layoutX="22.0" layoutY="158.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Status:" wrappingWidth="55.59765625" />
+                        <ComboBox fx:id="g5StatusComboBox" layoutX="91.0" layoutY="141.0" prefWidth="150.0" promptText="Status" />
                      </children>
                   </AnchorPane>
                </content>
